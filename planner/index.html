@@ -1,0 +1,699 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1"><style>:root{color-scheme:light}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Bageland Production Planner</title>
+<style>
+@font-face{font-family:'GridworksPixel';src:url(data:font/ttf;base64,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AGQAAP+c/nABkAAA/nAAAAGQAAD+cAAAAAQAAAAAAfQB9AADAAcACwAPAAABAQEBAQEBAQEBAQEBAQEBAGQAAAEsAAD+cAAAAGQAAAEsAAAAZAAA/nAAAAEsAAABkABkAAD/nP7UASwAAP7UAAABLAAA/tT/nABkAAD/nAAFAAD/OAH0AfQAAwAHAAsADwATAAABAQEBAQEBAQEBAQEBAQEBAQEBAQAAAAABkAAA/nAAAABkAAABLAAAAGQAAP4MAAABkAAA/nAAAABkAAABkABkAAD/nP7UASwAAP7UAAABLAAA/tT/nABkAAD/nP84AMgAAP84AAAABQAA/zgB9AH0AAMABwALAA8AEwAAAQEBAQEBAQEBAQEBAQEBAQEBAQEAZAAAAZAAAP4MAAAAZAAAASwAAABkAAD+cAAAAZAAAP+cAAAAZAAAAZAAZAAA/5z+1AEsAAD+1AAAASwAAP7U/5wAZAAA/5z/OADIAAD/OAAAAAQAAAAAAZAB9AADAAcACwAPAAABAQEBAQEBAQEBAQEBAQEBAAAAAABkAAAAZAAAAMgAAP5wAAAAyAAA/zgAAABkAAABkABkAAD/nAAAAGQAAP+c/5wAZAAA/5z+1AEsAAD+1AAFAAAAAAH0AfQAAwAHAAsADwATAAABAQEBAQEBAQEBAQEBAQEBAQEBAQBkAAABkAAA/gwAAABkAAAAAAAAASwAAAAAAAAAZAAA/gwAAAGQAAABkABkAAD/nP+cAGQAAP+c/5wAZAAA/5z/nABkAAD/nP+cAGQAAP+cAAAABAAAAAABkAK8AAMABwALAA8AAAEBAQEBAQEBAQEBAQEBAQEAZAAAAGQAAP84AAABkAAA/tQAAABkAAAAAAAAAMgAAAH0AMgAAP84/5wAZAAA/5z+1AEsAAD+1P+cAGQAAP+cAAMAAAAAAfQB9AADAAcACwAAAQEBAQEBAQEBAQEBAAAAAABkAAABLAAAAGQAAP5wAAABkAAAAGQBkAAA/nAAAAGQAAD+cP+cAGQAAP+cAAAABQAAAAAB9AH0AAMABwALAA8AEwAAAQEBAQEBAQEBAQEBAQEBAQEBAQEAAAAAAGQAAAEsAAAAZAAA/nAAAABkAAAAZAAAAGQAAP84AAAAZAAAAMgBLAAA/tQAAAEsAAD+1P+cAGQAAP+cAAAAZAAA/5z/nABkAAD/nAAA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) format('truetype')}
+:root{color-scheme:dark;
+  --bg:#15181C;--bg2:#121419;--panel:#191C21;--panel2:#262B33;--text:#E6EBF2;--muted:#94A1B0;--line:#404752;--line2:#565E6B;
+  --accent:#F2A838;--accent-soft:rgba(242,168,56,.18);--blue:#6FB4F0;--good:#73E085;--warn:#FFC759;--chip:#2E333D;
+  --danger:#FF6B61;--btn:#2E333D;--ink:#1C1009;--shadow:none;
+  --mono:GridworksPixel,ui-monospace,Menlo,Consolas,monospace;--pix:GridworksPixel,ui-monospace,Menlo,Consolas,monospace;
+}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--text);font:15px/1.4 var(--pix)}
+</style>
+</head>
+<body>
+<style>
+.wrap{max-width:1240px;margin:0 auto;padding:16px;display:grid;grid-template-columns:340px minmax(0,1fr);gap:16px;align-items:start}
+@media (max-width:900px){.wrap{grid-template-columns:1fr}}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow)}
+.pad{padding:14px 16px}
+/* picker */
+.picker{position:sticky;top:12px;display:flex;flex-direction:column;max-height:calc(100vh - 24px)}
+@media (max-width:900px){.picker{position:static;max-height:none}}
+.picker h2,.sec h2{margin:0;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:700}
+.search{position:relative;margin-top:10px}
+.search input{width:100%;font:inherit;color:var(--text);background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:9px 12px 9px 34px;outline:none}
+.search input:focus{border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-soft)}
+.search svg{position:absolute;left:11px;top:50%;transform:translateY(-50%);color:var(--muted)}
+.cats{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.cat{font:inherit;font-size:12.5px;border:1px solid var(--line);background:var(--panel2);color:var(--text);border-radius:999px;padding:4px 10px;cursor:pointer}
+.cat:hover{border-color:var(--line2)}
+.cat[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:#fff}
+.grid{overflow-y:auto;padding:4px 16px 16px;flex:1}
+@media (max-width:900px){.grid{max-height:340px}}
+.gh{font-size:11.5px;color:var(--muted);text-transform:uppercase;letter-spacing:.07em;margin:12px 0 6px;font-weight:700}
+.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(64px,1fr));gap:6px}
+.tile{all:unset;box-sizing:border-box;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:4px;padding:8px 4px 6px;border-radius:10px;border:1px solid transparent;background:var(--panel2);text-align:center;transition:transform .08s,border-color .1s,background .1s}
+.tile:hover{border-color:var(--line2);transform:translateY(-1px)}
+.tile:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+.tile.sel{border-color:var(--accent);background:var(--accent-soft)}
+.tile span{font-size:10.5px;line-height:1.15;color:var(--muted);max-width:100%;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+.tile.sel span{color:var(--text)}
+.ic{image-rendering:pixelated;image-rendering:crisp-edges;display:block;flex:none}
+/* hero */
+.hero{display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+.bigic{width:76px;height:76px;border-radius:16px;background:var(--panel2);border:1px solid var(--line);display:grid;place-items:center;flex:none}
+.hero h2{margin:0;font-size:26px;letter-spacing:-.01em}
+.hero .sub{color:var(--muted);font-size:13.5px}
+.ctrls{display:flex;flex-wrap:wrap;gap:14px 18px;margin-top:14px;align-items:flex-end}
+.fld label{display:block;font-size:11.5px;color:var(--muted);text-transform:uppercase;letter-spacing:.06em;margin-bottom:5px;font-weight:600}
+.fld input,.fld select{font:inherit;color:var(--text);background:var(--panel2);border:1px solid var(--line);border-radius:9px;padding:7px 10px}
+.fld input:focus,.fld select:focus{outline:none;border-color:var(--accent)}
+.rate{display:flex}
+.rate input{width:96px;border-radius:9px 0 0 9px;font-family:var(--mono)}
+.rate select{border-radius:0 9px 9px 0;border-left:0}
+.seg{display:inline-flex;background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:3px;gap:2px;flex-wrap:wrap}
+.seg button{all:unset;cursor:pointer;font-size:13px;padding:5px 10px;border-radius:7px;color:var(--muted)}
+.seg button[aria-pressed="true"]{background:var(--panel);color:var(--text);box-shadow:var(--shadow)}
+.btn{font:inherit;font-size:13px;cursor:pointer;color:var(--text);background:var(--panel2);border:1px solid var(--line);border-radius:9px;padding:7px 11px}
+.btn:hover{border-color:var(--accent)}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin-top:16px}
+.stat{background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:10px 12px}
+.stat b{display:block;font:700 22px/1.15 var(--mono)}
+.stat span{font-size:12px;color:var(--muted)}
+.stat.hl b{color:var(--accent)}
+.alts{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:6px 14px;margin-top:8px}
+.alts label{font-size:13px;display:flex;gap:8px;align-items:flex-start}
+.alts .grp{grid-column:1/-1;font-size:11.5px;color:var(--muted);text-transform:uppercase;letter-spacing:.06em;margin-top:8px;padding-top:8px;border-top:1px solid var(--line);display:flex;gap:8px;align-items:center;font-weight:700}
+.sec{margin-top:16px}
+.sechead{display:flex;align-items:center;gap:10px;justify-content:space-between;flex-wrap:wrap;margin-bottom:10px}
+/* tree */
+.tree{overflow-x:auto;padding:4px 0 8px}
+.tree>.node{width:max-content;margin:0 auto}
+.node{position:relative;display:flex;flex-direction:column;align-items:center}
+.kids{display:flex;justify-content:center;align-items:flex-start;position:relative;padding-top:22px}
+.kids::before{content:"";position:absolute;top:0;left:50%;height:22px;border-left:2px solid var(--line2)}
+.kids>.node{padding:22px 7px 0}
+.kids>.node::before,.kids>.node::after{content:"";position:absolute;top:0;width:50%;height:22px;border-top:2px solid var(--line2)}
+.kids>.node::before{left:0}
+.kids>.node::after{right:0;border-left:2px solid var(--line2)}
+.kids>.node:first-child::before,.kids>.node:last-child::after{border:0 none}
+.kids>.node:last-child::before{border-right:2px solid var(--line2);border-radius:0 8px 0 0}
+.kids>.node:first-child::after{border-radius:8px 0 0 0}
+.kids>.node:only-child{padding-top:0}
+.kids>.node:only-child::before,.kids>.node:only-child::after{display:none}
+.card{display:flex;flex-direction:column;align-items:center;text-align:center;gap:5px;background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:9px 11px;min-width:150px;max-width:230px;position:relative;z-index:1}
+.card .mach{flex-wrap:wrap;justify-content:center}
+.card .tog{margin-top:1px}
+.card.raw{border-color:color-mix(in srgb,var(--good) 45%,var(--line))}
+.card.by{border-style:dashed}
+.card .ib{width:36px;height:36px;border-radius:9px;background:var(--panel);border:1px solid var(--line);display:grid;place-items:center;cursor:pointer;flex:none}
+.card .ib:hover{border-color:var(--accent)}
+.nm{font-weight:650;cursor:pointer}
+.nm:hover{color:var(--accent)}
+.rt{font:600 13px var(--mono);color:var(--blue)}
+.mach{display:inline-flex;align-items:center;gap:7px;background:var(--chip);border-radius:999px;padding:3px 11px 3px 8px;font-size:13px}
+.sw{width:10px;height:10px;border-radius:3px;display:inline-block;flex:none}
+.cnt{font:800 14px var(--mono)}
+.ex{font:12px var(--mono);color:var(--muted)}
+.tag{font-size:11.5px;border-radius:999px;padding:2px 8px;font-weight:600}
+.tag.raw{background:color-mix(in srgb,var(--good) 16%,transparent);color:var(--good)}
+.tag.by{background:color-mix(in srgb,var(--warn) 16%,transparent);color:var(--warn)}
+.tag.loop{background:var(--chip);color:var(--muted)}
+.also{font-size:12px;color:var(--muted)}
+.tog{all:unset;cursor:pointer;width:20px;height:20px;display:grid;place-items:center;border-radius:6px;color:var(--muted);font-size:11px;flex:none}
+.tog:hover{background:var(--panel);color:var(--text)}
+.node.closed>.kids{display:none}
+.node.closed>.card .tog{transform:rotate(-90deg)}
+.pct{font:700 12px var(--mono);color:var(--muted);min-width:38px}
+/* tables */
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:16px}
+@media (max-width:1100px){.cols{grid-template-columns:1fr}}
+table{width:100%;border-collapse:collapse;font-size:13.5px}
+th,td{text-align:left;padding:7px 8px;border-bottom:1px solid var(--line);vertical-align:middle}
+th{font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.06em;font-weight:700}
+td.n,th.n{text-align:right;font-family:var(--mono)}
+td .cell{display:flex;align-items:center;gap:8px}
+.tw{overflow-x:auto}
+.err{color:var(--accent);font-weight:600}
+.small{font-size:12.5px;color:var(--muted)}
+
+/* compact tree cards */
+.tree{font-size:11.5px;line-height:1.25}
+.kids{padding-top:10px}
+.kids::before{height:10px}
+.kids>.node{padding:10px 3px 0}
+.kids>.node::before,.kids>.node::after{height:10px}
+.card{gap:2px;padding:4px 6px 3px;min-width:84px;max-width:128px;border-radius:8px}
+.card .ib{width:24px;height:24px;border-radius:6px}
+.card .ib .ic{width:32px;height:32px}
+.card .nm{font-weight:600;font-size:11.5px}
+.card .rt{font-size:10.5px}
+.card .mach{padding:1px 6px;font-size:10.5px;gap:4px;line-height:1.2}
+.card .sw{width:7px;height:7px}
+.card .cnt{font-size:11px}
+.card .ex,.card .also{display:none}
+.card .tag{font-size:9.5px;padding:0 5px}
+.card .tog{width:14px;height:12px;font-size:8px;margin-top:0}
+.card .pct{min-width:0;font-size:10px}
+@media (max-width:600px){.pad{padding:12px}.grid{max-height:220px}.tiles{grid-template-columns:repeat(auto-fill,minmax(54px,1fr))}.bigic{width:56px;height:56px}.hero h2{font-size:21px}}
+
+/* tight spacing */
+.card .rt{font-size:10.5px}
+.card .cap{font:600 10.5px var(--mono);color:var(--good)}
+.kids{padding-top:6px}
+.kids::before{height:6px}
+.kids>.node{padding:6px 1px 0}
+.kids>.node::before,.kids>.node::after{height:6px;border-top-width:1.5px}
+.kids>.node:last-child::before{border-radius:0 4px 0 0}
+.kids>.node:first-child::after{border-radius:4px 0 0 0}
+.card{min-width:70px;max-width:118px;padding:3px 5px 2px;gap:1px}
+
+/* unslop */
+.panel{box-shadow:none;border-radius:12px}
+.wrap{padding-top:20px}
+.tile{background:transparent;transition:background .12s,border-color .12s}
+.tile:hover{transform:none;background:var(--panel2);border-color:transparent}
+.tile.sel{background:var(--panel2);border-color:var(--line2)}
+.cat{background:transparent;color:var(--muted)}
+.cat:hover{color:var(--text)}
+.cat[aria-pressed="true"]{background:var(--text);border-color:var(--text);color:var(--panel)}
+.bigic{width:auto;height:auto;border:0;background:none;border-radius:0}
+.card .ib{width:auto;height:auto;border:0;background:none;border-radius:0}
+.card .ib:hover{border:0;opacity:.75}
+.card{background:var(--panel)}
+.card.raw{border-color:var(--line)}
+.seg button[aria-pressed="true"]{box-shadow:none;border:1px solid var(--line2)}
+.stats{gap:4px 28px;grid-template-columns:repeat(auto-fit,minmax(110px,max-content))}
+.stat{background:none;border:0;border-radius:0;padding:0}
+.stat.hl b{color:var(--text)}
+.tag.raw,.tag.by{background:none;padding:0}
+.btn:hover{border-color:var(--line2);background:var(--panel)}
+.search input:focus{box-shadow:none}
+.mach{background:transparent;padding-left:0;padding-right:0}
+
+/* bageland game skin */
+html,body{background-color:var(--bg);background-image:linear-gradient(rgba(255,255,255,.028) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.028) 1px,transparent 1px);background-size:48px 48px;font-synthesis:none;-webkit-font-smoothing:none;font-smooth:never}
+*{font-weight:400!important;font-family:var(--pix)}
+.panel{background:var(--panel);border:0;border-radius:3px;box-shadow:0 0 0 1px rgba(0,0,0,.35)}
+main>.panel:first-child{border-top:3px solid var(--accent)}
+.picker h2,.sec h2{font-size:15px;letter-spacing:.04em;text-transform:none;color:var(--accent)}
+.hero h2{font-size:30px;letter-spacing:0}
+.hero .sub,.small,.also{font-size:15px}
+.gh,.fld label,th,.alts .grp{font-size:10px;letter-spacing:.08em;color:var(--muted)}
+.ic{image-rendering:pixelated}
+.tiles{grid-template-columns:repeat(auto-fill,minmax(72px,1fr));gap:4px}
+.tile{background:var(--panel2);border:0;border-radius:2px;padding:8px 3px 6px;box-shadow:inset 0 -3px 0 rgba(0,0,0,.28)}
+.tile:hover{background:#323844;outline:2px solid var(--accent);outline-offset:-2px}
+.tile.sel{background:#3a3220;outline:2px solid var(--accent);outline-offset:-2px}
+.tile span{font-size:10px;color:var(--text);line-height:1.2}
+.tile.sel span{color:var(--accent)}
+.search input,.fld input,.fld select{background:#0D0E11;border:1px solid var(--line);border-radius:2px;color:var(--text);font-size:15px}
+.search input:focus,.fld input:focus,.fld select:focus{border-color:var(--accent);box-shadow:none}
+.cat{font-size:15px;background:var(--btn);border:0;border-radius:2px;color:var(--text);padding:4px 10px 6px;box-shadow:inset 0 -3px 0 rgba(0,0,0,.3)}
+.cat:hover{outline:2px solid var(--accent);outline-offset:1px;color:var(--text)}
+.cat[aria-pressed="true"]{background:var(--accent);color:var(--ink);box-shadow:inset 0 -3px 0 #C0631C}
+.btn,.seg button{font-size:15px;background:var(--btn);border:0;border-radius:2px;color:var(--text);padding:6px 12px 8px;box-shadow:inset 0 -3px 0 rgba(0,0,0,.3)}
+.btn:hover,.seg button:hover{background:#3a404c;outline:2px solid var(--accent);outline-offset:1px;border:0}
+.btn:active{box-shadow:inset 0 -1px 0 rgba(0,0,0,.3);transform:translateY(2px)}
+.seg{background:none;border:0;padding:0;gap:4px}
+.seg button[aria-pressed="true"]{background:var(--accent);color:var(--ink);border:0;box-shadow:inset 0 -3px 0 #C0631C}
+.stat b{font-size:30px;line-height:1.1;color:var(--text)}
+.stat span{font-size:10px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.stat.hl b{color:var(--accent)}
+.stats .stat:last-child b{color:var(--good)}
+.card{background:var(--panel2);border:0;border-radius:2px;box-shadow:inset 0 -3px 0 rgba(0,0,0,.28);padding:4px 5px 5px}
+.card.raw{box-shadow:inset 0 -3px 0 rgba(0,0,0,.28),inset 0 0 0 1px rgba(115,224,133,.45)}
+.card.by{background:transparent;box-shadow:inset 0 0 0 1px var(--line)}
+.card .nm{font-size:10px;line-height:1.2;color:var(--text)}
+.nm:hover{color:var(--accent)}
+.card .rt{font-size:10px;color:var(--blue)}
+.card .cap{font-size:10px;color:var(--good)}
+.card .mach{background:none;padding:0;font-size:10px;color:var(--muted)}
+.card .cnt{font-size:10px;color:var(--accent)}
+.card .tag{font-size:10px}
+.tag.raw{color:var(--good)}.tag.by{color:var(--warn)}
+.card .ib:hover{opacity:1;filter:brightness(1.3)}
+.kids::before,.kids>.node::before,.kids>.node::after{border-color:#4D5259!important}
+table{font-size:15px}
+td.n,th.n{font-family:var(--pix)}
+th,td{border-bottom-color:#2a2f37}
+.err{color:var(--danger)}
+::selection{background:rgba(242,168,56,.35)}
+</style>
+<noscript><p style="max-width:1240px;margin:0 auto;padding:16px">This planner needs JavaScript to run.</p></noscript>
+<div class="wrap">
+  <aside class="panel picker" aria-label="Item picker">
+    <div class="pad" style="padding-bottom:6px">
+      <h2>Pick an item</h2>
+      <div class="search"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="q" placeholder="Search items" autocomplete="off" aria-label="Search items"></div>
+      <div class="cats" id="cats"></div>
+    </div>
+    <div class="grid" id="grid"></div>
+  </aside>
+  <main>
+    <section class="panel pad">
+      <div class="hero"><div class="bigic" id="bigic"></div><div style="flex:1;min-width:200px"><h2 id="title">Pick an item</h2><div class="sub" id="subtitle"></div></div></div>
+      <div class="ctrls">
+        <div class="fld"><label for="rate">Target rate</label><div class="rate"><input id="rate" type="number" min="0" step="any" value="2"><select id="unit" aria-label="Rate unit"><option value="min">per min</option><option value="s">per sec</option></select></div></div>
+        <div class="fld"><label>Optimize for</label><div class="seg" id="obj">
+          <button type="button" data-v="machines" aria-pressed="true">Fewest machines</button><button type="button" data-v="tiles">Smallest footprint</button><button type="button" data-v="cost">Cheapest</button><button type="button" data-v="raw">Fewest extractors</button></div></div>
+        <div class="fld"><label for="speed">Speed bonus %</label><input id="speed" type="number" step="any" value="0" style="width:80px;font-family:var(--mono)" title="Process Optimisation research gives +3% a level"></div>
+        <div class="fld" style="display:flex;gap:8px"><button class="btn" type="button" id="oneMachine">One final machine</button><button class="btn" type="button" id="toggleAlts">Recipes allowed…</button></div>
+      </div>
+      <div id="altsBox" hidden style="margin-top:12px">
+        <p class="small" style="margin:0">Untick recipes you can't use yet (not researched, or no deposit nearby). The solver only picks from ticked ones.</p>
+        <div class="alts" id="alts"></div>
+      </div>
+      <div class="stats" id="stats"></div>
+      <div id="msg"></div>
+    </section>
+    <section class="panel pad sec">
+      <div class="sechead"><h2>Production tree</h2><div style="display:flex;gap:8px"><button class="btn" type="button" id="expand">Expand all</button><button class="btn" type="button" id="collapse">Collapse all</button></div></div>
+      <div class="tree" id="tree"></div>
+      <p class="small" style="margin:12px 0 0">The item you're making sits at the top, and each row below shows what feeds the one above it. Each card is one step: the item, how fast it's needed, and the machine that makes it with how many to build (hover the machine for the exact count). Click an icon to plan that item instead; use the arrow under a card to fold its branch. Dashed cards are byproducts already made elsewhere in the tree, so they need no extra machines.</p>
+    </section>
+    <div class="cols">
+      <section class="panel pad"><div class="sechead"><h2>Machines to build</h2></div><div class="tw" id="mtable"></div></section>
+      <section class="panel pad"><div class="sechead"><h2>Raw resources</h2></div><div class="tw" id="rtable"></div>
+        <div class="sechead" style="margin-top:16px"><h2>Leftovers to sell or dump</h2></div><div class="tw" id="stable"></div></section>
+    </div>
+    <p class="small" style="margin:14px 2px">Recipes, times, machines and icons come from Bageland's game build published Dec 1, 2026. Extractor speeds assume full deposit coverage; the boiler also needs hot water from a Fired Heater; animal buildings need their pasture. Building counts round each step up; the exact numbers show your spare capacity.</p>
+  </main>
+</div>
+<script>
+const DATA = {"items":{"coal":["Coal",0.65,0],"iron_ore":["Iron Ore",0.95,0],"copper_ore":["Copper Ore",0.69,0],"sand":["Sand",0.39,0],"water":["Water",0.0,1],"crude_oil":["Crude Oil",1.47,1],"limestone":["Limestone",1.81,0],"fluorite":["Fluorite",3.0,0],"borax":["Borax",3.5,0],"anfo":["ANFO",480.0,0],"uranium_ore":["Uranium Ore",28.0,0],"iron_melt":["Molten Iron",1.1,1],"copper_melt":["Molten Copper",1.0,1],"crushed_iron":["Crushed Iron",1.22,0],"crushed_copper":["Crushed Copper",1.09,0],"glass_melt":["Molten Glass",1.2,1],"iron_ingot":["Iron Ingot",2.57,0],"copper_ingot":["Copper Ingot",2.39,0],"glass":["Glass",2.82,0],"naphtha":["Naphtha",4.8,1],"benzene":["Benzene",12.0,1],"hydrogen":["Hydrogen",1.72,1],"residue":["Heavy Residue",-3.0,1],"nitrogen":["Nitrogen",0.6,1],"oxygen":["Oxygen",0.9,1],"ammonia":["Ammonia",4.5,1],"nitric_acid":["Nitric Acid",9.0,1],"ammonium_nitrate":["Ammonium Nitrate",95.0,0],"salt":["Salt",4.0,0],"filtered_water":["Filtered Water",0.0,1],"chlorine":["Chlorine",6.0,1],"caustic_soda":["Caustic Soda",8.0,1],"ethylene":["Ethylene",8.27,1],"pvc":["PVC",90.0,0],"silicon":["Silicon",16.3,0],"trichlorosilane":["Trichlorosilane",9.0,1],"hydrofluoric_acid":["Hydrofluoric Acid",6.0,1],"fluorine":["Fluorine",20.0,1],"sulfuric_acid":["Sulfuric Acid",3.1,1],"boric_acid":["Boric Acid",5.0,1],"zircon":["Zircon",6.0,0],"coke":["Coke",5.7,0],"zirconium_carbide":["Zirconium Carbide",26.0,0],"zirconium_chloride":["Zirconium Tetrachloride",20.0,1],"zirconium_sponge":["Zirconium Sponge",350.0,0],"zircaloy_tube":["Zircaloy Tube",100.0,0],"crushed_uranium":["Crushed Uranium Ore",15.5,0],"uranium_concentrate":["Uranium Oxide Concentrate",160.0,0],"tailings":["Tailings",-0.5,1],"yellowcake":["Yellowcake",290.0,0],"wastewater":["Wastewater",-0.5,1],"le_fuel_rod":["Low-Enrichment Fuel Rod",9000.0,0],"fuel_oil":["Fuel Oil",3.2,1],"nylon":["Nylon",300.0,0],"carbon_dust":["Carbon Dust",1.14,0],"charcoal":["Charcoal",1.6,0],"copper_wire":["Copper Wire",7.36,0],"steam":["Steam",0.01,1],"iron_plate":["Iron Plate",4.43,0],"iron_concentrate":["Iron Concentrate",5.15,0],"slag":["Slag",0.3,0],"cement":["Cement",4.0,0],"gypsum":["Gypsum",1.0,0],"concrete":["Concrete",7.0,0],"steel_beam":["Steel Beam",194.0,0],"precast_girder":["Precast Girder",340.0,0],"molten_iron":["Hot Metal",5.16,1],"molten_steel":["Molten Steel",7.98,1],"steel_ingot":["Steel Ingot",176.0,0],"steel_slab":["Steel Slab",352.0,0],"steel_plate":["Steel Plate",130.0,0],"copper_concentrate":["Copper Concentrate",5.77,0],"copper_matte":["Copper Matte",5.95,1],"blister_copper":["Blister Copper",8.98,1],"sulfur_dioxide":["Sulfur Dioxide",0.45,1],"copper_anode":["Copper Anode",205.0,0],"copper_cathode":["Copper Cathode",315.0,0],"copper_rod":["Copper Rod",192.0,0],"plastic":["Plastic",105.0,0],"photoresist":["Photoresist",100.0,0],"gas_oil":["Gas Oil",4.0,1],"lube_oil":["Lube Oil",14.0,1],"gasoline":["Gasoline",9.5,1],"diesel":["Diesel",7.0,1],"sulfur":["Sulfur",12.0,0],"petroleum_coke":["Petroleum Coke",6.0,0],"asphalt":["Asphalt",6.0,0],"polysilicon":["Polysilicon",262.0,0],"silicon_boule":["Silicon Boule",714.0,0],"silicon_wafer":["Silicon Wafer",133.0,0],"microchip":["Microchip",282.0,0],"copper_foil":["Copper Foil",119.0,0],"bare_pcb":["Bare Circuit Board",284.0,0],"display":["Display",630.0,0],"bearing":["Ball Bearing",102.0,0],"bolts":["Bolts",26.0,0],"laminations":["Steel Laminations",36.0,0],"stator":["Stator",261.0,0],"plastic_casing":["Plastic Casing",234.0,0],"nylon_gear":["Nylon Gear",225.0,0],"iron_gear":["Iron Gear",33.5,0],"circuit":["Circuit Board",1260.0,0],"copper_cable":["Copper Cable",308.0,0],"steel_frame":["Steel Frame",1080.0,0],"motor":["Electric Motor",848.0,0],"air_compressor":["Air Compressor",1850.0,0],"control_panel":["Control Panel",3790.0,0],"servo":["Servo Actuator",3000.0,0],"industrial_robot":["Industrial Robot",22000.0,0],"computer":["Computer",8550.0,0],"eggs":["Eggs",0.6,0],"animal_feed":["Animal Feed",0.9,0],"wool":["Wool",3.0,0],"milk":["Milk",0.5,1],"manure":["Manure",0.3,0],"hog":["Hog",18.0,0],"wheat":["Wheat",0.8,0],"flour":["Flour",1.1,0],"corn":["Corn",0.9,0],"bread":["Bread",2.8,0],"pork":["Pork",3.0,0],"lard":["Lard",2.0,0],"meat_pie":["Meat Pie",5.4,0],"butter":["Butter",7.0,0],"sugar":["Sugar",4.0,0],"cake":["Cake",18.0,0],"cheese":["Cheese",16.0,0],"ham":["Ham",6.2,0],"potatoes":["Potatoes",0.7,0],"stew":["Stew",5.2,0],"packed_lunch":["Packed Lunch",16.5,0],"canned_stew":["Canned Stew",9.4,0],"sugar_beet":["Sugar Beet",1.0,0],"biogas":["Biogas",0.05,1],"saplings":["Saplings",0.4,0],"logs":["Logs",1.0,0],"planks":["Planks",0.6,0],"sawdust":["Sawdust",0.1,0],"wood_pellets":["Wood Pellets",0.6,0],"pallet":["Wooden Pallet",5.0,0],"crate":["Wooden Crate",9.0,0],"wood_chips":["Wood Chips",0.4,0],"pulp":["Pulp",0.25,1],"paper":["Paper",2.5,0],"cardboard":["Cardboard Box",5.5,0],"books":["Books",12.0,0],"furniture":["Furniture",90.0,0],"toys":["Toys",65.0,0],"prefab_house":["Prefab House",650.0,0]},"buildings":{"coal_drill":["Coal Mine",4,3,250.0,"#E3A33A"],"iron_extractor":["Iron Ore Excavator",4,3,280.0,"#D9894A"],"copper_extractor":["Copper Ore Drill",3,2,200.0,"#E07B39"],"sand_extractor":["Sand Quarry",5,4,320.0,"#E8C66A"],"water_pump":["Water Pump",2,2,150.0,"#4FA3E0"],"limestone_quarry":["Limestone Quarry",5,4,2500.0,"#D8CFB4"],"fluorite_quarry":["Fluorite Quarry",5,4,6000.0,"#B49AE0"],"borax_quarry":["Borax Quarry",5,4,6000.0,"#E8DCC0"],"deep_mine":["Deep Mine",4,4,40000.0,"#7FA040"],"oil_extractor":["Oil Rig",4,3,15000.0,"#B07CE0"],"furnace":["Furnace",3,3,180.0,"#F07A35"],"induction_furnace":["Induction Furnace",3,3,2400.0,"#E0B040"],"air_scrubber":["Air Scrubber",3,3,6000.0,"#6FB0A0"],"water_filter":["Water Filter",3,3,1800.0,"#5FB4E0"],"wastewater_plant":["Wastewater Treatment Plant",5,4,12000.0,"#6FAF8A"],"ingot_molder":["Ingot Molder",3,2,150.0,"#D86A3A"],"crusher":["Crusher",3,3,400.0,"#C7A04A"],"metal_press":["Metal Press",3,2,500.0,"#8FA6C0"],"wire_drawer":["Wire Drawer",3,2,1000.0,"#E0905A"],"grinder":["Grinder",3,3,600.0,"#A8B0BA"],"smelter":["Smelter",4,4,6000.0,"#E8553A"],"chemical_processor":["Polymer Reactor",5,5,25000.0,"#9A6AD0"],"catalytic_reformer":["Catalytic Reformer",5,5,30000.0,"#C8B04A"],"air_separator":["Air Separation Unit",5,4,20000.0,"#7FA0E0"],"ammonia_converter":["Ammonia Converter",5,5,40000.0,"#6AC0B0"],"nitric_acid_plant":["Nitric Acid Plant",5,4,35000.0,"#E0B030"],"prilling_tower":["Prilling Tower",4,6,45000.0,"#D8D4C8"],"nylon_reactor":["Nylon Plant",7,6,150000.0,"#B080D0"],"evaporation_pond":["Evaporation Pond",5,5,3000.0,"#E8E4DA"],"chlor_alkali_cell":["Chlor-Alkali Cell",4,3,150000.0,"#B8D84A"],"electrolysis_hall":["Electrolysis Hall",6,4,150000.0,"#9AD8F8"],"chlorinator":["Chlorinator",3,3,60000.0,"#C8D070"],"fluorine_cell":["Fluorine Cell",3,3,50000.0,"#D8E870"],"mineral_separator":["Mineral Separator",3,3,5000.0,"#C8A878"],"kroll_reactor":["Kroll Reactor",4,4,80000.0,"#8890A8"],"ore_leaching_plant":["Ore Leaching Plant",8,8,250000.0,"#9AB848"],"precipitator":["Precipitator",3,3,40000.0,"#E8C030"],"fuel_assembler":["Fuel Assembler",4,3,750000.0,"#58B8D8"],"distillation_tower":["Distillation Tower",5,7,45000.0,"#B07CE0"],"steam_cracker":["Steam Cracker",6,4,60000.0,"#E0A050"],"vacuum_tower":["Vacuum Tower",5,7,40000.0,"#8A6AB0"],"cat_cracker":["Catalytic Cracker",5,6,40000.0,"#D07A3A"],"hydrotreater":["Hydrotreater",5,5,45000.0,"#5AA0C0"],"delayed_coker":["Delayed Coker",4,6,35000.0,"#7A6A5A"],"asphalt_plant":["Asphalt Plant",4,4,15000.0,"#5A5A62"],"polysilicon_reactor":["Polysilicon Reactor",5,5,70000.0,"#8A9AC8"],"crystal_puller":["Crystal Puller",3,4,40000.0,"#6A7AB8"],"wafer_saw":["Wafer Saw",4,3,30000.0,"#7FA8D8"],"chip_fab":["Chip Fab",8,6,400000.0,"#58C4E0"],"laminator":["PCB Laminator",5,3,25000.0,"#5FA86A"],"display_line":["Display Line",6,4,90000.0,"#2A6AB8"],"machining_center":["Machining Center",5,4,35000.0,"#E0B040"],"stamping_press":["Stamping Press",4,3,20000.0,"#8FA6C0"],"coil_winder":["Coil Winder",4,3,22000.0,"#C87A3A"],"injection_molder":["Injection Molder",4,3,18000.0,"#D8D4C8"],"ore_washer":["Ore Washer",4,3,4000.0,"#5FA8D8"],"coke_oven":["Coke Oven",4,3,3500.0,"#C8643A"],"cement_kiln":["Cement Kiln",6,3,2000.0,"#C89A6A"],"concrete_mixer":["Concrete Mixer",3,3,3000.0,"#D8A040"],"precast_yard":["Precast Yard",5,4,20000.0,"#9AA4AE"],"electrolyzer":["Electrolyzer",4,3,8000.0,"#7FC8F0"],"blast_furnace":["Blast Furnace",8,8,60000.0,"#E0612F"],"oxygen_converter":["Oxygen Converter",5,5,45000.0,"#F0A63A"],"caster":["Caster",5,3,18000.0,"#D9894A"],"rolling_mill":["Rolling Mill",7,3,35000.0,"#8FA6C0"],"flotation_cell":["Flotation Cell",5,3,5000.0,"#6FB08A"],"flash_smelter":["Flash Smelter",8,7,75000.0,"#E0582A"],"copper_converter":["Copper Converter",6,5,55000.0,"#D9733A"],"acid_plant":["Acid Plant",5,4,15000.0,"#D8D27A"],"electrorefinery":["Electrorefinery",7,5,40000.0,"#E89060"],"assembler":["Assembler",5,3,110000.0,"#36B5A2"],"component_manufacturer":["Component Manufacturer",6,4,12000.0,"#4FC3D9"],"advanced_assembler":["Advanced Assembler",7,6,250000.0,"#2FD1A0"],"boiler":["Boiler",4,4,3500.0,"#C8563A"],"crop_field":["Crop Field",4,4,150.0,"#8DB84A"],"chicken_coop":["Chicken Coop",3,2,100.0,"#E8C170"],"sheep_shed":["Sheep Shed",3,2,350.0,"#E7D5B3"],"grain_mill":["Grain Mill",2,2,140.0,"#D7B594"],"feed_mill":["Feed Mill",3,2,220.0,"#B89A50"],"bakery":["Bakery",4,2,400.0,"#C0703A"],"cow_barn":["Cow Barn",4,3,550.0,"#A53030"],"dairy":["Dairy",3,3,1200.0,"#E4ECF2"],"pig_barn":["Pig Barn",4,3,450.0,"#E8A0A0"],"meat_packer":["Meat Packing Plant",3,2,1500.0,"#D86A6A"],"smokehouse":["Smokehouse",2,2,500.0,"#7A4841"],"kitchen":["Kitchen",3,3,2500.0,"#E8C170"],"cannery":["Cannery",3,2,3000.0,"#B8C1CB"],"sugar_mill":["Sugar Mill",4,3,4000.0,"#F0E6D2"],"digester":["Biogas Digester",4,4,2000.0,"#6A8A4A"],"tree_nursery":["Tree Nursery",2,2,120.0,"#6FA84A"],"tree_plantation":["Tree Plantation",4,4,130.0,"#3E7A3A"],"sawmill":["Sawmill",3,2,200.0,"#D8A868"],"charcoal_kiln":["Charcoal Kiln",2,2,120.0,"#5A4A40"],"pellet_mill":["Pellet Mill",2,2,150.0,"#C89A5A"],"carpentry_shop":["Carpentry Shop",3,2,350.0,"#B07A44"],"wood_chipper":["Wood Chipper",2,2,150.0,"#D4AE70"],"pulp_mill":["Pulp Mill",3,3,1200.0,"#E8DCC0"],"paper_machine":["Paper Machine",4,2,2500.0,"#F6F2E8"],"corrugator":["Corrugator",3,2,2000.0,"#C08A50"],"printing_press":["Printing Press",3,2,4000.0,"#8A3A3A"],"furniture_factory":["Furniture Factory",4,3,8000.0,"#9A6038"]},"recipes":[["extract_coal","coal_drill",1.5,[],[["coal",1]]],["extract_iron","iron_extractor",2.0,[],[["iron_ore",1]]],["extract_copper","copper_extractor",2.0,[],[["copper_ore",1]]],["extract_sand","sand_extractor",1.5,[],[["sand",2]]],["pump_water","water_pump",1.0,[],[["water",10]]],["pump_oil","oil_extractor",1.0,[],[["crude_oil",5]]],["quarry_limestone","limestone_quarry",2.0,[],[["limestone",2]]],["quarry_fluorite","fluorite_quarry",2.0,[],[["fluorite",2]]],["quarry_borax","borax_quarry",2.0,[],[["borax",2]]],["mine_uranium","deep_mine",10.0,[["anfo",1]],[["uranium_ore",20]]],["smelt_iron","furnace",2.0,[["iron_ore",1],["coal",1]],[["iron_melt",2]]],["smelt_copper","furnace",2.0,[["copper_ore",1],["coal",1]],[["copper_melt",2]]],["smelt_crushed_iron","furnace",1.2,[["crushed_iron",1],["coal",1]],[["iron_melt",2]]],["smelt_crushed_copper","furnace",1.0,[["crushed_copper",1],["coal",1]],[["copper_melt",2]]],["melt_glass","furnace",3.0,[["sand",2],["coal",1]],[["glass_melt",2]]],["induct_iron","induction_furnace",1.6,[["iron_ore",1]],[["iron_melt",2]]],["induct_copper","induction_furnace",1.6,[["copper_ore",1]],[["copper_melt",2]]],["induct_crushed_iron","induction_furnace",0.96,[["crushed_iron",1]],[["iron_melt",2]]],["induct_crushed_copper","induction_furnace",0.8,[["crushed_copper",1]],[["copper_melt",2]]],["induct_glass","induction_furnace",2.4,[["sand",2]],[["glass_melt",2]]],["mold_iron","ingot_molder",1.0,[["iron_melt",2]],[["iron_ingot",1]]],["mold_copper","ingot_molder",1.0,[["copper_melt",2]],[["copper_ingot",1]]],["mold_glass","ingot_molder",1.0,[["glass_melt",2]],[["glass",1]]],["reform_naphtha","catalytic_reformer",4.0,[["naphtha",20]],[["benzene",10],["hydrogen",10],["residue",2]]],["separate_air","air_separator",2.0,[["water",5]],[["nitrogen",20],["oxygen",5]]],["make_ammonia","ammonia_converter",3.0,[["nitrogen",10],["hydrogen",30]],[["ammonia",20]]],["make_nitric_acid","nitric_acid_plant",3.0,[["ammonia",10],["oxygen",20]],[["nitric_acid",10]]],["prill_nitrate","prilling_tower",4.0,[["ammonia",10],["nitric_acid",10]],[["ammonium_nitrate",2]]],["evaporate_salt","evaporation_pond",4.0,[["water",20]],[["salt",1]]],["chlor_alkali","chlor_alkali_cell",4.0,[["salt",2],["filtered_water",10]],[["chlorine",10],["caustic_soda",10],["hydrogen",10]]],["electrolyse_water","electrolysis_hall",4.0,[["filtered_water",20]],[["oxygen",30],["hydrogen",60]]],["make_pvc","chemical_processor",4.0,[["ethylene",10],["chlorine",10]],[["pvc",2]]],["make_tcs","chlorinator",4.0,[["chlorine",10],["silicon",1],["hydrogen",10]],[["trichlorosilane",20]]],["make_fluorine","fluorine_cell",4.0,[["hydrofluoric_acid",10]],[["fluorine",5],["hydrogen",5]]],["make_boric_acid","acid_plant",3.0,[["sulfuric_acid",10],["water",10],["borax",2]],[["boric_acid",10]]],["separate_zircon","mineral_separator",4.0,[["sand",10]],[["zircon",1],["sand",9]]],["carbide_zircon","smelter",4.0,[["zircon",2],["coke",1]],[["zirconium_carbide",1]]],["chlorinate_zirconium","chlorinator",4.0,[["chlorine",20],["zirconium_carbide",1]],[["zirconium_chloride",10]]],["kroll_zirconium","kroll_reactor",8.0,[["zirconium_chloride",10],["nitrogen",5]],[["zirconium_sponge",1]]],["roll_zircaloy","rolling_mill",3.0,[["zirconium_sponge",1]],[["zircaloy_tube",4]]],["crush_uranium","crusher",2.5,[["uranium_ore",1]],[["crushed_uranium",2]]],["leach_uranium","ore_leaching_plant",10.0,[["crushed_uranium",20],["sulfuric_acid",10],["caustic_soda",10]],[["uranium_concentrate",6],["sand",20],["tailings",60]]],["precipitate_yellowcake","precipitator",4.0,[["uranium_concentrate",6],["ammonia",5]],[["yellowcake",4],["wastewater",10]]],["assemble_le_rod","fuel_assembler",10.0,[["zircaloy_tube",1],["yellowcake",20]],[["le_fuel_rod",1]]],["mix_anfo","asphalt_plant",4.0,[["fuel_oil",5],["ammonium_nitrate",9]],[["anfo",2]]],["make_nylon","nylon_reactor",6.0,[["benzene",20],["hydrogen",10],["nitric_acid",10],["ammonia",10]],[["nylon",2]]],["crush_iron","crusher",2.5,[["iron_ore",1]],[["crushed_iron",2]]],["crush_copper","crusher",2.5,[["copper_ore",1]],[["crushed_copper",2]]],["grind_coal","grinder",2.0,[["coal",1]],[["carbon_dust",2]]],["grind_charcoal","grinder",2.5,[["charcoal",1]],[["carbon_dust",3]]],["drawbench_wire","wire_drawer",12.0,[["copper_ingot",1]],[["copper_wire",2]]],["raise_steam","boiler",1.0,[["water",6]],[["water",3],["steam",90]]],["raise_steam_filtered","boiler",1.0,[["filtered_water",3],["water",3]],[["filtered_water",3],["steam",99]]],["treat_wastewater","wastewater_plant",4.0,[["wastewater",20]],[["water",18]]],["filter_water","water_filter",2.0,[["water",4]],[["filtered_water",3]]],["scrub_filtered","air_scrubber",4.0,[["filtered_water",2]],[["wastewater",4]]],["scrub_water","air_scrubber",4.0,[["water",2]],[["wastewater",4]]],["press_iron_plate","metal_press",2.5,[["iron_ingot",1]],[["iron_plate",1]]],["wash_iron","ore_washer",3.0,[["crushed_iron",2],["water",10]],[["iron_concentrate",2]]],["bake_coke","coke_oven",4.0,[["coal",3]],[["coke",2]]],["burn_cement","cement_kiln",6.0,[["limestone",3],["slag",2],["coal",1]],[["cement",3]]],["burn_cement_gypsum","cement_kiln",6.0,[["limestone",3],["gypsum",2],["coal",1]],[["cement",3]]],["mix_concrete","concrete_mixer",4.0,[["cement",2],["sand",2],["water",10]],[["concrete",2]]],["cast_girder","precast_yard",8.0,[["concrete",6],["steel_beam",1]],[["precast_girder",1]]],["split_water","electrolyzer",2.0,[["water",20]],[["oxygen",10]]],["blast_iron","blast_furnace",4.0,[["iron_concentrate",5],["coke",3],["limestone",2]],[["molten_iron",50],["slag",3]]],["convert_steel","oxygen_converter",6.0,[["molten_iron",40],["oxygen",10]],[["molten_steel",40]]],["cast_steel","caster",2.4,[["molten_steel",20]],[["steel_ingot",1]]],["cast_slab","caster",4.0,[["molten_steel",40]],[["steel_slab",1]]],["roll_plate","rolling_mill",3.2,[["steel_slab",1]],[["steel_plate",3]]],["float_copper","flotation_cell",3.0,[["crushed_copper",2],["water",10]],[["copper_concentrate",2]]],["flash_smelt","flash_smelter",8.0,[["copper_concentrate",4],["sand",1],["oxygen",10]],[["copper_matte",40],["slag",2]]],["convert_copper","copper_converter",6.0,[["copper_matte",40],["oxygen",10]],[["blister_copper",40],["sulfur_dioxide",20]]],["cast_anode","caster",3.0,[["blister_copper",20]],[["copper_anode",1]]],["make_acid","acid_plant",3.0,[["sulfur_dioxide",20],["water",10]],[["sulfuric_acid",10]]],["make_hf","acid_plant",3.0,[["sulfuric_acid",10],["water",10],["fluorite",2]],[["hydrofluoric_acid",10],["gypsum",1]]],["refine_copper","electrorefinery",1.0,[["copper_anode",1],["sulfuric_acid",5]],[["copper_cathode",1]]],["roll_rod","rolling_mill",4.0,[["copper_cathode",1]],[["copper_rod",2]]],["refine_silicon","smelter",4.0,[["sand",2],["carbon_dust",1]],[["silicon",1]]],["make_plastic","chemical_processor",4.0,[["ethylene",20],["hydrogen",5]],[["plastic",2]]],["make_photoresist","chemical_processor",4.0,[["benzene",10],["ethylene",5]],[["photoresist",2]]],["distill_crude","distillation_tower",4.0,[["crude_oil",40]],[["naphtha",20],["fuel_oil",10],["residue",4]]],["crack_naphtha","steam_cracker",4.0,[["naphtha",20],["water",10]],[["ethylene",20],["hydrogen",10],["residue",2]]],["vacuum_residue","vacuum_tower",4.0,[["residue",10]],[["gas_oil",5],["lube_oil",1],["residue",3]]],["crack_gas_oil","cat_cracker",4.0,[["gas_oil",20]],[["gasoline",14],["residue",2]]],["hydrotreat_fuel_oil","hydrotreater",4.0,[["fuel_oil",20],["hydrogen",5]],[["diesel",16],["sulfur",1],["residue",2]]],["coke_residue","delayed_coker",24.0,[["residue",20]],[["petroleum_coke",1],["gas_oil",2]]],["mix_asphalt","asphalt_plant",4.0,[["residue",5],["sand",2]],[["asphalt",2]]],["deposit_polysilicon","polysilicon_reactor",8.0,[["silicon",2],["hydrogen",20]],[["polysilicon",1]]],["deposit_polysilicon_tcs","polysilicon_reactor",8.0,[["silicon",1],["hydrogen",10],["trichlorosilane",20]],[["polysilicon",2]]],["pull_boule","crystal_puller",12.0,[["polysilicon",2],["nitrogen",10]],[["silicon_boule",1]]],["saw_wafers","wafer_saw",6.0,[["silicon_boule",1],["water",10]],[["silicon_wafer",6]]],["fab_chips","chip_fab",10.0,[["silicon_wafer",1],["copper_wire",2],["sulfuric_acid",10],["photoresist",1],["nitrogen",5]],[["microchip",4]]],["fab_chips_hf","chip_fab",10.0,[["silicon_wafer",1],["copper_wire",2],["hydrofluoric_acid",10],["photoresist",1],["nitrogen",5]],[["microchip",6]]],["roll_foil","rolling_mill",3.0,[["copper_cathode",1]],[["copper_foil",3]]],["laminate_pcb","laminator",5.0,[["glass",2],["plastic",1],["copper_foil",1]],[["bare_pcb",1]]],["make_display","display_line",8.0,[["glass",2],["microchip",1],["plastic",1]],[["display",1]]],["machine_bearings","machining_center",3.0,[["steel_ingot",1]],[["bearing",2]]],["machine_bolts","machining_center",3.0,[["steel_ingot",1]],[["bolts",8]]],["roll_beam","rolling_mill",3.2,[["steel_slab",1]],[["steel_beam",2]]],["stamp_laminations","stamping_press",2.0,[["steel_plate",1]],[["laminations",4]]],["wind_stator","coil_winder",6.0,[["laminations",4],["copper_wire",6]],[["stator",1]]],["mould_casing","injection_molder",3.0,[["plastic",2]],[["plastic_casing",1]]],["mould_nylon_gear","injection_molder",3.0,[["nylon",2]],[["nylon_gear",3]]],["draw_wire","component_manufacturer",2.0,[["copper_ingot",1]],[["copper_wire",2]]],["draw_rod_wire","component_manufacturer",3.0,[["copper_rod",1]],[["copper_wire",30]]],["cut_gear","component_manufacturer",4.0,[["iron_plate",2]],[["iron_gear",1]]],["print_circuit","advanced_assembler",6.0,[["bare_pcb",1],["microchip",2],["copper_wire",2]],[["circuit",1]]],["make_cable","assembler",5.0,[["copper_wire",4],["plastic",1]],[["copper_cable",1]]],["make_cable_pvc","assembler",8.0,[["copper_wire",8],["pvc",1]],[["copper_cable",2]]],["make_cable_nylon","assembler",5.0,[["copper_wire",8],["nylon",1]],[["copper_cable",2]]],["weld_frame","assembler",6.0,[["steel_beam",2],["steel_plate",2],["bolts",6]],[["steel_frame",1]]],["build_motor","assembler",8.0,[["stator",1],["bearing",2],["iron_gear",2]],[["motor",1]]],["build_compressor","assembler",10.0,[["motor",1],["bearing",2],["plastic_casing",1]],[["air_compressor",1]]],["build_panel","advanced_assembler",6.0,[["circuit",2],["display",1],["plastic_casing",1]],[["control_panel",1]]],["build_servo","advanced_assembler",7.0,[["motor",1],["circuit",1],["nylon_gear",2]],[["servo",1]]],["build_robot","advanced_assembler",30.0,[["servo",4],["control_panel",1],["steel_frame",1],["copper_cable",2]],[["industrial_robot",1]]],["build_computer","advanced_assembler",20.0,[["circuit",4],["display",1],["plastic_casing",2],["copper_cable",1]],[["computer",1]]],["lay_eggs","chicken_coop",4.0,[["water",2]],[["eggs",1]]],["lay_eggs_fed","chicken_coop",4.0,[["water",2],["animal_feed",1]],[["eggs",3]]],["shear_wool","sheep_shed",6.0,[["water",2]],[["wool",1]]],["shear_wool_fed","sheep_shed",6.0,[["water",2],["animal_feed",1]],[["wool",2]]],["milk_cows","cow_barn",4.0,[["water",4]],[["milk",6],["manure",1]]],["milk_cows_fed","cow_barn",4.0,[["water",4],["animal_feed",2]],[["milk",12],["manure",1]]],["raise_hogs","pig_barn",20.0,[["water",4],["animal_feed",6]],[["hog",1],["manure",2]]],["mill_flour","grain_mill",3.0,[["wheat",2]],[["flour",2]]],["mix_feed","feed_mill",3.0,[["corn",2],["wheat",1]],[["animal_feed",4]]],["bake_bread","bakery",5.0,[["flour",2],["eggs",1]],[["bread",2]]],["bake_pie","bakery",6.0,[["flour",2],["pork",1],["lard",1]],[["meat_pie",2]]],["bake_cake","bakery",8.0,[["flour",1],["eggs",2],["butter",1],["sugar",1]],[["cake",1]]],["churn_butter","dairy",4.0,[["milk",6]],[["butter",1]]],["make_cheese","dairy",10.0,[["milk",20]],[["cheese",1]]],["pack_pork","meat_packer",6.0,[["hog",1]],[["pork",6],["lard",2]]],["smoke_ham","smokehouse",8.0,[["pork",2],["coal",1]],[["ham",2]]],["cook_stew","kitchen",6.0,[["potatoes",4],["pork",1]],[["stew",2]]],["pack_lunch","kitchen",6.0,[["bread",2],["cheese",1],["ham",1]],[["packed_lunch",2]]],["can_stew","cannery",4.0,[["stew",2],["iron_plate",1]],[["canned_stew",2]]],["refine_sugar","sugar_mill",4.0,[["sugar_beet",4],["steam",20]],[["sugar",2],["animal_feed",1]]],["digest_manure","digester",4.0,[["manure",4],["water",4]],[["biogas",60]]],["smoke_ham_charcoal","smokehouse",7.0,[["pork",2],["charcoal",1]],[["ham",2]]],["grow_saplings","tree_nursery",15.0,[["water",6]],[["saplings",6]]],["grow_timber","tree_plantation",40.0,[["water",10],["saplings",2]],[["logs",8]]],["grow_timber_manured","tree_plantation",40.0,[["water",10],["saplings",2],["manure",2]],[["logs",12]]],["saw_logs","sawmill",2.0,[["logs",2]],[["planks",4],["sawdust",2]]],["burn_charcoal","charcoal_kiln",5.0,[["logs",4]],[["charcoal",3]]],["press_pellets","pellet_mill",3.0,[["sawdust",6]],[["wood_pellets",2]]],["make_pallet","carpentry_shop",3.0,[["planks",6]],[["pallet",1]]],["make_crate","carpentry_shop",4.0,[["planks",4],["iron_plate",1]],[["crate",1]]],["chip_logs","wood_chipper",2.0,[["logs",2]],[["wood_chips",6]]],["pulp_chips","pulp_mill",4.0,[["wood_chips",6],["water",20]],[["pulp",20]]],["pulp_sawdust","pulp_mill",4.0,[["sawdust",6],["water",20]],[["pulp",12]]],["pulp_sulfite","pulp_mill",4.0,[["wood_chips",6],["water",20],["sulfur_dioxide",6]],[["pulp",40]]],["make_paper","paper_machine",3.0,[["pulp",20]],[["paper",3]]],["make_cardboard","corrugator",3.0,[["paper",3],["corn",1]],[["cardboard",2]]],["print_books","printing_press",4.0,[["paper",6],["carbon_dust",1]],[["books",2]]],["build_furniture","furniture_factory",10.0,[["planks",10],["bolts",2],["wool",2]],[["furniture",1]]],["build_toys","furniture_factory",6.0,[["planks",4],["plastic",1]],[["toys",2]]],["build_prefab_house","furniture_factory",20.0,[["planks",40],["glass",10],["steel_beam",2],["concrete",10]],[["prefab_house",1]]],["grow_wheat","crop_field",30.0,[["water",10]],[["wheat",8]]],["grow_wheat_manured","crop_field",30.0,[["water",10],["manure",2]],[["wheat",14]]],["grow_corn","crop_field",30.0,[["water",12]],[["corn",8]]],["grow_corn_manured","crop_field",30.0,[["water",12],["manure",2]],[["corn",14]]],["grow_potatoes","crop_field",30.0,[["water",8]],[["potatoes",10]]],["grow_potatoes_manured","crop_field",30.0,[["water",8],["manure",2]],[["potatoes",18]]],["grow_sugar_beet","crop_field",30.0,[["water",10]],[["sugar_beet",8]]],["grow_sugar_beet_manured","crop_field",30.0,[["water",10],["manure",2]],[["sugar_beet",14]]]],"cat":{"coal":"Raw","iron_ore":"Raw","copper_ore":"Raw","sand":"Raw","water":"Raw","crude_oil":"Raw","limestone":"Raw","fluorite":"Raw","borax":"Raw","anfo":"Chemicals & plastics","uranium_ore":"Raw","iron_melt":"Fluids","copper_melt":"Fluids","crushed_iron":"Metals & glass","crushed_copper":"Metals & glass","glass_melt":"Fluids","iron_ingot":"Metals & glass","copper_ingot":"Metals & glass","glass":"Metals & glass","naphtha":"Fluids","benzene":"Fluids","hydrogen":"Fluids","residue":"Fluids","nitrogen":"Fluids","oxygen":"Fluids","ammonia":"Fluids","nitric_acid":"Fluids","ammonium_nitrate":"Chemicals & plastics","salt":"Chemicals & plastics","filtered_water":"Fluids","chlorine":"Fluids","caustic_soda":"Fluids","ethylene":"Fluids","pvc":"Chemicals & plastics","silicon":"Electronics","trichlorosilane":"Fluids","hydrofluoric_acid":"Fluids","fluorine":"Fluids","sulfuric_acid":"Fluids","boric_acid":"Fluids","zircon":"Nuclear","coke":"Metals & glass","zirconium_carbide":"Nuclear","zirconium_chloride":"Fluids","zirconium_sponge":"Nuclear","zircaloy_tube":"Nuclear","crushed_uranium":"Nuclear","uranium_concentrate":"Nuclear","tailings":"Fluids","yellowcake":"Nuclear","wastewater":"Fluids","le_fuel_rod":"Nuclear","fuel_oil":"Fluids","nylon":"Chemicals & plastics","carbon_dust":"Chemicals & plastics","charcoal":"Wood & paper","copper_wire":"Metals & glass","steam":"Fluids","iron_plate":"Metals & glass","iron_concentrate":"Metals & glass","slag":"Metals & glass","cement":"Construction","gypsum":"Chemicals & plastics","concrete":"Construction","steel_beam":"Metals & glass","precast_girder":"Construction","molten_iron":"Fluids","molten_steel":"Fluids","steel_ingot":"Metals & glass","steel_slab":"Metals & glass","steel_plate":"Metals & glass","copper_concentrate":"Metals & glass","copper_matte":"Fluids","blister_copper":"Fluids","sulfur_dioxide":"Fluids","copper_anode":"Metals & glass","copper_cathode":"Metals & glass","copper_rod":"Metals & glass","plastic":"Chemicals & plastics","photoresist":"Chemicals & plastics","gas_oil":"Fluids","lube_oil":"Fluids","gasoline":"Fluids","diesel":"Fluids","sulfur":"Chemicals & plastics","petroleum_coke":"Chemicals & plastics","asphalt":"Construction","polysilicon":"Electronics","silicon_boule":"Electronics","silicon_wafer":"Electronics","microchip":"Electronics","copper_foil":"Metals & glass","bare_pcb":"Electronics","display":"Electronics","bearing":"Metals & glass","bolts":"Metals & glass","laminations":"Metals & glass","stator":"Parts & products","plastic_casing":"Parts & products","nylon_gear":"Parts & products","iron_gear":"Parts & products","circuit":"Electronics","copper_cable":"Parts & products","steel_frame":"Parts & products","motor":"Parts & products","air_compressor":"Parts & products","control_panel":"Parts & products","servo":"Parts & products","industrial_robot":"Parts & products","computer":"Parts & products","eggs":"Farm & food","animal_feed":"Farm & food","wool":"Farm & food","milk":"Fluids","manure":"Farm & food","hog":"Farm & food","wheat":"Raw","flour":"Farm & food","corn":"Raw","bread":"Farm & food","pork":"Farm & food","lard":"Farm & food","meat_pie":"Farm & food","butter":"Farm & food","sugar":"Farm & food","cake":"Farm & food","cheese":"Farm & food","ham":"Farm & food","potatoes":"Raw","stew":"Farm & food","packed_lunch":"Farm & food","canned_stew":"Farm & food","sugar_beet":"Raw","biogas":"Fluids","saplings":"Wood & paper","logs":"Wood & paper","planks":"Wood & paper","sawdust":"Wood & paper","wood_pellets":"Wood & paper","pallet":"Wood & paper","crate":"Wood & paper","wood_chips":"Wood & paper","pulp":"Fluids","paper":"Wood & paper","cardboard":"Wood & paper","books":"Wood & paper","furniture":"Wood & paper","toys":"Wood & paper","prefab_house":"Wood & paper"},"icons":{"zircon":"iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAA1klEQVR4nGNUEVVnoASw4JH7j8RmxKWICZfmzQtyGVLMWBhSzFjQDSNowP/NC3JRBMKMpWCGYBiEywUM1w4dhrNXnX3GAHMRuiHoBsAlreJiGBgYGBjmnPrDgOwiJNdgGAD3t2/CZIZji5bgdBE2F/xHt6V83gUUhTAXoQOUaBRQkMeq6NqhwwwMBFzAwMDAgOFsYgDcAFx+JNoAcgFeA44+YCdoADwQz158xXD58UcGBgZ2BgaGjwwMDAwM1199xSkHA4xIuRE9mSJnIJxyLNgEsQCccgCWz0aUS+aAvAAAAABJRU5ErkJggg==","salt":"iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAvElEQVR4nGNUEVVnoAQwUaSbgYGBhUh1/9H4jKQY8P/4jUMoApYadv9hhhDyAobmvSdOovCxuQDFuXcePYazHz57hqEY3QBszmVYvGspnH/z0ROcBuB1bqxbNBbHIgz4f/zGIZzOjXWLZsAVkHgDEeZcfC7DGY03Hz1hWFw3kQGfy1AM2PnhEwMDHz9cYnHdRIIuQzaAscHCB1tqQxeDuwwqj+IFRnTFeFwGV8tIRG7EmQ/QXYALYHUZDAAA/ilXAdu3oYQAAAAASUVORK5CYII=","uranium_concentrate":"iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAuklEQVR4nOWTsQ3CMBBF30WBsEBSISok5vAGSc8YjEHFDOzCFFnAFUihIZGOAmwljokUpeRLLuy7//xt2bLPDyxRssj9HwD9jtkABVRMxnO3ngTFAComQ0xGWeUABKBJgDpjUyvXswWgqZXOtlFIEjM7Y2dbX0yLFQDVZTuAjI7gzMdT4U19mKuHABWTcb+9RqAY7LERn8InKKs8umMI62w76EtiTb/iw+cu+nPp/cbJBxORAKThwly9Ab7sSKhlAN8AAAAAAElFTkSuQmCC","air_compressor":"iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAA/0lEQVR4nGNUEVVnoASw4BD/j0WMkVgD/i/etRRDMNYt+j82Q9AN+L9411KGh8+eoQiu33sU2WUohiAb8L9lQTfDrhOnUDRfu/2QgYGBgeH4jUMMDAwMDJYadiiGMKE7acfmXSg0AwMDw9nFGxgYGBgYdjm7oyvHDAMPXzcUGqY5p7WP4ezT7xgGMCJF4/+GE1swFGADDRY+DAxQb8AM+O+/cg1RmmFgY3gIAwMDAyNGGJAK4GFw5+Jzygx4e/4iWQagBCKjqjlRmv7fPsnAAA1E5Ghk/H/75P8/kgIMLM8/YNWIJAdPSOjpgJHl+QesaZ6BgYEBmxy2WMCqGZccABMATEMhSNMtAAAAAElFTkSuQmCC","nylon":"iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAA3UlEQVR4nGNUEVVnoASwoPH/I7EZSTXgv//KNXDOxvCQ/zgMgVnCyMDAwMBEwIL/6JhR1ZzhM7cg3CCYC/77r1zDcOfic4T7Vc0Zjm3uxjDRyrcUpxcwwN4TJxnkpaQYHj57BqfRASEvEAQoBlxbvYThxMQ68g3QCo1Bkbz56AnDw2fPUGi8BjAwMDBY5DeR5AK8gXjt9kOsNF4XkAoYkfLCf0ZVc7jE/9snsWtQNWf49OwWA+/X9wwMDAyMeL3AgCUp/7998j8vkhyyAYz/b58kJjOhiKO7gKgciAwAwwZLerlzGW0AAAAASUVORK5CYII=","manure":"iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAABGUlEQVR4nK2SsUvDQBTGfyeCQ4a4WKjgJkgHMeAouCvOWbKJs0unLF3FsYuLS5b+BwHB/yFgqNAhOBUiZDJDBadzyb007Z0U6jcd373v3fu+d+r44IRtsLOV+j8a7Dp4beHUpg30420AQJZXAEznNbNqoW1NnBaStOA+PmM6r/msF64y1NIWZOz9vW5RHAUkacGskkYyibGwNjbA63tJHAXCheeHa3Y6GSRpwXjoE45K4R4mbwD0fc9qx1jQg54nl3EUSEGWVyJMJ1fcRC98/bQ2OhnY0jc4PfKFa7JQ0G5BD3oeWV5xcd3nLmzF42Er/MuCNHHh+emS74+ccFQ6LUCzyuU8DBqRPGwOqz9RAWZNq9j4KzuLbfgFztZ/FsbhOAAAAAAASUVORK5CYII=","steel_slab":"iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAvklEQVR4nGNUEVVnoAQwUaSbGgaw4JH7T0AvIz4D/rcs6Maruyah9D8DAwMjNgP+tyzoZrj56AkDAwMDw7XbDxm0VOVRFMyfvhBuM3oY/G9Z0M2wfu9RuAA2zcgA2QC4zeiart1+iKL56/uPcDlGaDr4H9uUD1eIDZzccwCumf/HfwYGaCBiROOjGzdxGoKuGasBchqIlIlsGDbNKF4QNdXEaTMDAwPD69PXMTQjG8DAQGTCQQcshBQQAgOfmQDRZUY1/zwjVQAAAABJRU5ErkJggg==","pork":"iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAwklEQVR4nGNUEVVnoAQwUaSbGgaw4BD/T4ReRlwG/D98oAevzg8PHjL4Jkz+z8DAwIhuwP/DB3oYfqz/xMARyMfAwMDA8GP9JxQFPwzfM7yfwwznM+HS/GP9J7hmuGFQzYIpf+GaWJA1IyuG0TDAEcjH8LzmE4Ngyl8UF8C9gO5UbACm+c7br5gGoNuIDTyv+cRw5+1XhqbrsxkY0GOBGBega0Yx4PCu5wQNQNfMwMDAwIiUF4hOPMiABZ8kMWDgMxMARddNABhpw/0AAAAASUVORK5CYII=","le_fuel_rod":"iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAA40lEQVR4nKWSsQ7BUBSGv4rFIhaDUdJETCbP4Clsdq8g0s0rGBrPIEHEYmnF0HRisJhIRCISie0Y1KWX1hVnPt9375/zW3axwj+T+XFf/hGI4/beJKYC8dZzAJrddkxiIlDwMlcGoFivKknWBJ6czgTbKwBT7xJbSBNIxx8CEGyvbMIdxyAE4LBcAVhpEaTjD2kU8rQGd+gB70d9BSf9QGVuDULsWomFO/4IA1hakd4yp8H6D9TLeuYk+FUgjttj5i/UqUxgPYJEJVGn+gbrAgCJShI71S8CeNb0Kwyfz2gEPuYGYE5vtG8uhs8AAAAASUVORK5CYII=","eggs":"iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAA10lEQVR4nKWSMQ7CIBiFH41X8AYmegWHmh7A3qFDV7fuxt2tq4N30AOYOjTxBN0Km24cwAQXIfADJdGXkAA/7+N/BLaYL/GPssCe+o6fAKofOtxvRw1Kgm2A6ofOLAgkCs6o+f18mOLlvEuB3Qi2GQDKqsUU2AFQs9Z6tYnWvA5s5UUDnTsvmiSA6UOSC2PWsiGSCwfAyEdSAIK5JRcoqxan/Rb14QoALBSB6Ukst20OASbN9JIogIrmTgGcB5Vc4DWOKKvWux3wH9EW/feeGQBm0d4iBqoPzx5tV+Zqr04AAAAASUVORK5CYII=","silicon":"iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAABQElEQVR4nKWTMUvDUBSFv4iDIC2ISKCLCEmdQnHK5uxkLNKtFEdX94A/ID/B4iAuwXTJT+jmFILgkGZOcShCivNzsH2+vMQq+Kb3zrv33HPv4RrWwTH/Odu//AvlbjQFbG1IFF4Y4YURhu1K7C8KhBdGAOTpHADTctgfDHl9ekTMnoWq5icF5Omc8ajH4PwIgEWSUhZZLU5XILwwkpX7Nw/yw706Yzad1AgMzQWx3N2TD/v0EoC3/AWAsshofbyjtqAqkL0DxH7AbDqh3ek2StcJKtIXSYppOZWqa/LYDyqDrA1xPOpxfXshk4f3d6zJTw53MC1HtbU6xEWS0k/SSt/w7ch6qGWR0dJnEPuBlK0mbyKGqgtiJU1WAWh3ujVi1Y2ajYbtqgFfVVYYoOKGrkCSqAEapuONu9C0dY2bCPAJm2SSkzO8mLAAAAAASUVORK5CYII=","industrial_robot":"iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAA70lEQVR4nGNUEVVnoAQwUaSbgYGBBY3/nwg9jLgM+H9kjSdende27WZIm/fnP7IhjNAw+H9kjSdD/kZ2BgYGBoZ2nVM4DXlw8xVD2rw/cJegewGuCB0oqIthNRBmAKNNyPb/R9Z4Mny7e5HhwU0GmC1w0LKgkGH93qMM6axbUMQJxQIjzKk3Hz1hOLt4A8NhhWySDCAIGJESEtwLDAyYgcUAiWJGJJqBgQEtEGdeU2O4dhsSE1qq8gyzkqYiRxtME0o6QInGwM4HGE5s1b2N7hIUQN0wmJWEmSzw2Y5uAAMD9ryAUzMDA2ZKxKsYGwAALQhPB4CNMk8AAAAASUVORK5CYII=","stew":"iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAABIElEQVR4nJWTPUsDQRCGnxMLexEiCCIELEVsBFuxEnOIYmEsLbS4xj9w/0CwSBqLQAgoSDAQMKYXYhXSWQgiHCjI9oLFWu24uf0Ap7pZ5n3fZ2AuqS6s8t9qDzuc7BwDkEQMNJBEegBmQuL2sGNEvj5qoG3EUu8QlFeQhHzUl8d8c3dKEzLQRlRkqYO1dHVvm4mJWUHnoz5FllJkKftb8wDUzs/EYOPlkSJLDZmQzjpRQPdJoeoVeo0mql7h9O2HbqPpG5UVdO32jvXlueAKXxc3ADy3Bnw+XMsaUwTj928AXrcvOdxb+esnH6jWIEogFEZglxpP5NtOh8AhVdcWvWm+sg2S3tFBdLic7iNwTAy+Twzhn8m5eZ8YAncQGvbVL+1laQNq56J2AAAAAElFTkSuQmCC","sugar_beet":"iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAABA0lEQVR4nGNUEVVnoAQw4RD/T4CP14D/LVsNkTX9D5wkg8LHZ8D/lq2GDGfvvmaAGQKlGWCGoBmO0wtwQ87efc1w8fZ7BgYGBjgfnwsYa7zPMzAwMDBcvP0eQ/HZu68Z1uc9YWBgYGCEa8ARC/+VcrkZ9FUF4bYzMDAw3Jv8FUUzAwMDAws2zcdvHGL48+IUw4/1nxg4gvkYGBgYGD48eMjgyzAZQzG6C+CasYEPDx4y+CZMRnEFzkBE14gL4DQAWZOAgjxOA9DDgNFSw+7/8RuHGASwGIbufFwuYLTUsGNgkTBDEcSmGZcBKIZgCzgUhQRyIyzJYtXMwIA9HaBYQECeAQBOqGQ1PYPAwAAAAABJRU5ErkJggg==","microchip":"iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAmElEQVR4nGNUEVVnoAQwUaSbGgawYBH7T0APIy4D/jMwMDCImmri1f369HWYBYwMDAgv/F+8aynD4l1LGRgYGBg8fN0Ynj95joHvXL7BsHjXUobYpny4hYxIsQB3wfMnz7Ha/vX9Rwb+H3Af4nYBPjDqAiJc8Ob/D7wGiDByoLgAOSExQhWQlBKZsDibkQCGg9imfBQvkAUAZFhh+uAaKcsAAAAASUVORK5CYII=","logs":"iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAABIUlEQVR4nKWSMWvCQBiGn0g3R6mC6BAoBJ0CboKiv0FwUofsWdPfEOlvCM6u/QEGOgstHYKTQ6TQA4cOmdOld+TixbZ4273ffe+933NnPdw73LJqN3UDd1dqeWlv/ccgDz1XbfZvgu3+IzeZmEbIQ89luFrQ6HZodDss/Rm9Zt2UqnqEwy7mnJ6qylcTAOBMJypBy7YrDazSM6qI80GbpT8DIAgiEpFpfSYDDdxj9CrnJhEZsvYDVJnUys0y9vPGJxEZich4iZ+UDmhANQbD1QJnOuGcnvg8HgEIPVcBbdm2GkuuC4iHXUx/PCrL9McjZarBKDKYD9q8p1+s154GTgINgkgxkQyMr9Br1rVDQF7QivqFQdGo/G3//JW1G37R+AYpBmi+6NjiEQAAAABJRU5ErkJggg==","iron_plate":"iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAApElEQVR4nGNUEVVnoAQwUaSbGgaw4BD/T4ReRlwG/D9+4xBB3ZYadv8ZGBgYcbmAYe+Jkxhi8lJSDAwMDAwTFq+Gi6Eb8P/4jUMYmmEaHz57xrB+71GGs4s3wL1AMBCRNWMDyC5AsR2bRnTbcbqAkK3IgBGaEv8bxwbgVfjoxk2G16evo9iO4oVHN27iNQCbZmQXMDAQTjwYmlFcgEsBITDwmQkAmzM47NQLAzIAAAAASUVORK5CYII=","copper_ingot":"iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAmUlEQVR4nGNUEVVnoAQwUaR7UBjAgkP8Px49jIQM+H9kjSdO3TYh2/8jG8KIFgv/j6zxZPh29yJOAx7cfMWQNu8P3CXIYYChmUtZH8MABXUxhllJLAwMUG/CvPB/W6E4w6ej51AUf3qByscGUGKBRYKZoAa8Bvx58ZdkA+CxsO7oW5I1MzCgxgK+uMeqF8UFDGgJhFgw8HkBAOoQJyZst4/0AAAAAElFTkSuQmCC","plastic":"iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAt0lEQVR4nGNUEVVnoAQwUaSbgYGBBY/cfwJ6GfEZ8P/4jUN4dVtq2P1nYGBgxOkCSw07nJo3L8iFs7EZQIztDAwEvMDw58UpDDEWCTOGNydWo4phsx1dM4uEGQMDAwPDmxOrGXwTJsNtZ2AgIhphmrG5CN0FKLaja/zw4CGG7ThdQMhWZMAITcr/59T74FT09vEThvJ5FzBsR/HC28dPcBqASzOyCxgY8CddrJpRXIBPET5AcW4EAKMsPKioEV4dAAAAAElFTkSuQmCC","laminations":"iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAArElEQVR4nGNUEVVnoAQwUaSbGgaw4JH7T0AvIz4D/i/etRSv7li36P8MDAyM2Az4v3jXUoaHz57h1Dxx6jw4Gz0MiNL8/MlzrAYQrVlSRhIuxghNB/9jm/IZrt1+iFPzoxs34ZqfP3nOwPL8AwMDehg8unETpwEMDAwYmhkY0GJBTgN3qoS5AFkzhgGEXICumSQXnF28AUMzAwMiEBkYiEx5GK4ipIAQoDgzAQA6WElQNB4I0QAAAABJRU5ErkJggg==","iron_gear":"iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAA/0lEQVR4nKWTsWrDMBCGP4W8QreSLA0Gr32RvkChj9ClW8duXfIIBeEpQzILPBqMwWvAeFIIeg13yQlL5kKhPwgk3f13v/5D5umh4D9YKffTbWnnuwUm6yqsqyIxOydYa9J8CELCh6ClJQpUmcPlipZnbiZO0m2u4Fg3AJS7LcXmMYl/vn0AmHVOEhzrht6eAHh3Fa7tYuw8+rg3szFGFXt7ELKZx/b2AJDEtDH+GVJgsq7Ch4BrO8rddjFG6Q7w/PoiseUYxSzXdsyfpCHxQDZfP98Ml2tiFsS3R26uIBqmtkvzgDsmnkdPb09512U15TeKilyVyRO1v5AnLoiCXwHNcjHFYDxFAAAAAElFTkSuQmCC","wool":"iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAABDklEQVR4nKWTsYrCQBCGvwQfwOaw1MCBRZ7FB0iXwtY2/bW2vsB1Finv+pM0CfZCrFa7C6TwAQ68QmeZ3c3BiT8shOz8M/8/Mxu9vsx5BqN/xFzVd+Rfxn8Q7Knbirqt+Hhf+cluGT0L17qtADhs16RZAcDP9x6Ay+nMIt84SuJHyECgJOiBEPqmZDybOuTOmMCvk+CwXQMwSRI6YwJCmhX0Ten8i/0AIadZYc8kSWzMeDZ1bIgC61/I2pJYEWhljgLxL9ByhST9GEwAWLm6spD6pqQzhuXbJ9xHaZso1W6VwgkAsgOWrBVE6pJFvuFyOnP82tlpqKrOOgebqCr4axu8A8fCQNAgwcfQY3oIvwt8h2Z0DlWwAAAAAElFTkSuQmCC","servo":"iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAA0ElEQVR4nGNUEVVnoAQwUaSbEgOO3zjEwMDAwMCIxwv/cYgzInNYcGmG2YAOLDXs/iMbgssAhmmr1jIwMDAwqMvJMNx89ASXMgwvYDi7ZUE3Q01CKYY+bAb8P7LGE6dNMLCgazfDnFN/4IbADPg/KwniGwV1MbwGPLj5ioGBgYEhbR7EEJRoPHWFoAMw1MAMYEyb94chocyVsAlItjMw4IgF8/rnWDWebJTEEMNqADaFuABKLKSY4UwWcIAcA+gGMDDgTr4oliJz0K1kZCARAADv/zPOLvyDlwAAAABJRU5ErkJggg==","crushed_copper":"iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAABJElEQVR4nN2TsUrDUBSGv0ghkAxOLkEINIKhFLLFvZDB5h2CiIMgXaWPkLyBOHYsOrZDKoLi0syhtFsLTt0cHOJyHS65mLZBpJtn+rmc+53/P9yrnRydsk8d7HX7/wNEjf4VIABxf9lQ+spXegu2CRBpYpEmFoORRqkBmj2THbAKQKSJxfX7B8vFmigULBdrDMcDoDMtSBOL+Uqrj2A4Hv3PAoDBSDZGL6/4bZivNIaPa1xb7ASIZs9kNp4A0OoGRKFstIZfALi24PlMB+Dt4VzFUA7ujg/V1BIUmzpRKGh1A/y2jFG62opgOJ6aGptyUhmnf/MEoByUoApgNp6Q5dJ+Z1oQmzpZLnfh2oIslxcvboPKIrUfv7H2sdSUBtDYPPhrfQPUZGdEKsleEwAAAABJRU5ErkJggg==","steel_plate":"iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAA/ElEQVR4nMWTMYrCQBiFv1lyBRtZ3EaQPYDiCYY0OYHY2FoIaWMZW8HC1kY8gY3MCUL2AGIZCTOFjTeYbWRIdjObBRf2VcPw3vvfG/4R/c6AZ/DylPovDALPvf2FVvgM7F4dWtVTObGA8FZQWQ5AnKS1c6E1cZI63tcEbvrpqABYr5bEScqg90oYSTbbHbePs6vQmEBlOWEkkeMRcZKymM9463adaRVVA7tXB1SWI8cjTkdFoTXr1ZLNdudqVKc3VQCg0JrFfMblWnK5loSR9LwUiMcm2s7w3UsCMKUhMPfa9FoCU5ofDZrEVQMRmHvb8nwT1xL4CG34/8/0CW+8U6VOlSNMAAAAAElFTkSuQmCC","copper_ore":"iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAABT0lEQVR4nKWTMUsDQRCFvw0RSR3UYBMLwRQprM7G8kCCZSBYSKr8AH/GYSkcNhYhpJCQlIdFwOoarzKQ4lIEcl0SsE2jsBbnLnuXjQhOtfuYffPmzY44PTjjP1HcgUsLJv5KIMNhIwN078c8RV/SRpInkOGwwWY+0cBitsapp6k2koJNlorHUoHg6lnfO04Rcu2JnIny8mgPgPZ1mvdyXqHcXwIQJ4Jw9YmpwlQgATzfpVaV9AJBLxCU+0viRPB6sW9VqTzQxm3mE1rNQwAGozVxIvB8F4Du25hwpYsJk0A/htQ4JdnzXY07dWg1jxmM1trQLRP9kwerVGXoYpaqyregKxdKdwBE0yyeNniTwcEwUclsvC+JpmjTzD8RTeHjtpIhUGOUPzMmTgS1qtw6q1Dy1TjNf6AzO07RnPkuTJgK8iHNpF+wndto2zzrNn4DKtuI4Lmo1VgAAAAASUVORK5CYII=","yellowcake":"iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAz0lEQVR4nGNUEVVnoAQwUaR7ZBjwH4pJNuA/AwPD/8MHehh2dUrhNYgRSzT+P3ygh4GBgYHhJes9Bonn9xn+izgzfD/Zx+BW/oyBgYGBEZ8B/w8f6IFrhIFvdy/C2eiGMOHTDNPIpawPV7TmaBbMSwwMDAwMLOjuh2l+IanIIIHFz3xHNqDwYS74f/hAD8P3k30YBsEMQ3YFUsAivPCS9R6KImR/IxuGDliQFcE0fbIJYOC7exHFEGTw4OYrOBs5FvAmGCyAEcUFDGjxSywAABqlUvdchoUnAAAAAElFTkSuQmCC","copper_rod":"iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAi0lEQVR4nGNUEVVnoAQwUaR7UBjAgkXsPxH6GHEZ8H9XpxQDl7I+Xt02Idv/wwzBcAGXsj7DtW27iXAEpgv+Q03HqTjFDNPHjNB0gOF0fAbB9KK4ANnpafP+MBAKC1g4wA24tm03w6krCAXEhgXMAMa0eX9Qog/dQJz+wJMXCKUH7NGIroAQGPi8AADx+iflCQr0ggAAAABJRU5ErkJggg==","bolts":"iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAA3klEQVR4nKVSMQqDMBR9Fq/QxcWlUnDtRXoBwRt0chOH4ubkDYTQuZ0LHTt2FcQpIrlGujTlJ1Eb6YOQ/PDzee/lebvtHv9gQ86SrJ8omwoA4H0YSHa/AAC4EMjTbOmtRwufFlwIdMOIsqkQBgG4ENaep5mkQ7QBCtfHE3EUou054igEK2ok5xPantt0lISyqdANI1hRz9GW5GwNgGpY64VvXMi1Xkx6oODihWcE6ZuBQ3LEi92maGteUAYuWbCMtCSszcKsB65Z0L5RZaHtuZN+cwDVqDUtwZTg9IjiDdTBj+2w5JouAAAAAElFTkSuQmCC","silicon_boule":"iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAA30lEQVR4nGNUEVVnoAQwUaSbGgawYBH7T0APIz4D/mtXTWaIVPuBU3dNQul/ZEMYkQLx/+JdSxlU5GQZUhZdZJgTp8/AwMDA0HHxFYoBpt/vM9QklMJdguICFTlZho6LrxhU9CUZUhZdxOqCOwwcqP5BdoH/yjVwiZMLdmA1QNgQ4rKrbbkMDAwMjNgCES94e/4iw8s7l+F8nAYgK0IH/2+fZGCAhgFKOggR/MnAwMDAcOfic5yaPz27hcJnREvK/7WrJjOcmFiH0wDer+/htmMzgIGBwoSEoYAQGPjMBADIrTnWpyE6EAAAAABJRU5ErkJggg==","concrete":"iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAvUlEQVR4nGNUEVVnoAQwUaSbgYGBBYf4fwL6GPEZ8H/xrqV4dce6Rf+HGYJuwP/Fu5YyPHz2DKfm9XuPovCRw4Bkzcgu+N+yoJth14lTODVfu/0QqzhGLOBSiAtgGKClKs9g//cu0QZiTQcHmZXhmrVU5VHkHt24SdgAmK3YNL8+fZ2BASkdMBHSCPMONs0MDEjpABZF9n/vMky/h0ge1xhYGBgYHmLVzMDAwMCIlJmITr5YXYBLASFAcW4EACCeScGxN04yAAAAAElFTkSuQmCC","planks":"iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAt0lEQVR4nGNUEVVnoAQwUaSbgYGBBYvYfyL0MeIy4P/hAz0Edds6lPyHGYJswP/DB3oYGN/sxat5QdduVKdAA/H/rk4puOCDm68YFNTFMDSvWvuKYc6pP3C9KAbMSsIWHKhAM64D2RsMDAwMjIxI0fifgYGBgVhvQF2CagCJ3kDxAknegDmfgQEtGjXjOgg7v6wChU9uLGAmpAc3X6EoRuczMDBgaEZ2AQMDiUkYwwXYJIkBFOdGACqHS7JJTKCiAAAAAElFTkSuQmCC","wood_chips":"iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAABDklEQVR4nKWTMU7DQBBF35LcAHBHh5SKhhOAaDmG70CJ3FucAFFEPoJFF3klQyQqiNJki1RGoonbUKGlcHbRjjcgi+lmNPP3/z+z6vR4wn/iYOjA/e11kKtfGFiRq1jTeN9wrXPUZgbAajkizUobA4lJsLXO+Xy5wx5d8fz4QZqVwxjMpwWQgCkC4BiIBPDUd7QBqHWOqbSTEbAZy2GA7XpB2yQB8uTygqezr54fAQO1mbFdL3g1P8PODxcSOABYLUe0TcLNw5uvzacFhyfntM27lN89Ku7Ay3CMnBeuvvPC+9Bbo6m033/nRfiyzOUWVJqVtjtXHeg1lY7K2HfKsTO2Io8y6DX8URv+G2V8A0gHeIBzwFq5AAAAAElFTkSuQmCC","stator":"iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAABM0lEQVR4nGNUEVVnoASw4BD/j0OckRgD/rcs6Maquyah9D+6IUz4NK/fe5Rh/d6jDAwMDAw3Hz1hiG3Kx3AdEzbNDjz7GBx49sElHHj2McSyr2ZgYGDAMIQJXTPMRmTw7e5Fhug1/Aw7Nu/CMARrIOZvZGeY6P+T4eziDQwMDAwM0aaacLlrtx+iqEUxwIFnH4ODP4RtE7KdgQEaYK9PX/8/Kwmm9DbDzN8+cD3ogUgyQHHBgS9O8DDY1SnF4Fb+7D8DAwODqKkmQ/VliBo5DdSEh+KCm4+eMDAwMDC065xigGkUNdVkaNW9jdMFMAMYaxJKGRgYGBi0VOWxKmzVvQ23HRq4jAwMDAyMaHnhPzSKGK7dfsjw6MZNDGcja8ZmANwQ9OjCphmXAQwMFGYmrApxAQAYlGUpTODsHgAAAABJRU5ErkJggg==","plastic_casing":"iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAuklEQVR4nGNUEVVnoAQwUaSbgYGBhYD8fzxyjIQM+H/8xiGckpYadv8ZGBgYcRnw//iNQwxXl3fBBbQjy+D8F4r2cHFsBvw/fuMQw5sTqxnEFRXhgjD+RQY5FMXogYjX2TDNNx89weqC/8dvHGK48+gxhCdlgaL54bNncM2L6yYyMEADkQmrZjSASzM2L+AE2DQTbQAuzQwMSGGw98RJnAbg0szAwMDAiJQXCKY6bICFGEX4AMWZiWIDAIoIST9llAlWAAAAAElFTkSuQmCC","iron_ore":"iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAABLklEQVR4nKWTP2sCQRDF34VICBZWuUKwE0IKo3B9wN46BNKls0gRxNrayi/gJ7C28jussGxhinQrFgsWW0ggFpsmM9l/hoBT3b27efebN7dF++YW59TlCd1ltOK/Bm4+GQTCarnGQuxczqSIRnDzyQB7vWVBSMPXC7FLSC5yWFTNpzHuX9/4/rFqAtF4CcFdWQcAdFqNxFBpi405BBQ+gQOA0bCPTqsBpS2Uttx4/PjMUlKIHNxeb1F1S1TdEkIaKG0xGvYBALXlmgg40GALFB4FR81+qNOXHoQ0vJUkxOPDcxaVAiWqeITfL8tZ0iykgZDjrDET+Jh+YL4ePwsMCE1pi1r7GrFO9X71FRjQCMVPKADAa9yYA6UeaNQDpD8SlfNf+kM7eRpzJy97Gr8BpA6PjUNE3A8AAAAASUVORK5CYII=","packed_lunch":"iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAA80lEQVR4nGNUEVVnoAQwwRgtC7rJMoARhwv+Y1OLTSELNs3Irrn56AkDAwMDw+K6if+xGYLNAIb1e48ynF28Ac43jg3A5jJGBgbsXvjfstUQm7kooMb7PAMDAwMjugv+t2w1ZDh79zVezRvWI+SZkMRJ1szAgAiD/4GTZBjm7biFV/P9K38wxJiwqGNgYGBgaPSdhdOgL3cRYQkPA3SnMfhit/HL3f8M3I9+MTBAYwFuQECgKMPF2+/hCnedOMWgqIMaxpc3/kbRzMCAiMb/jI7sOJ0MA//3/0TRjOwCxv/7f2JLvugAb0rEmtYJAZyxQCwAAAh4TD2lEhrPAAAAAElFTkSuQmCC","corn":"iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAA60lEQVR4nKXTPwsBYRzA8e8jE5PBYvMvi5JX4IUoyiCL12CxKJvN4B0YGUj5MxuupKQ7ZpQMTFePgbsOh+d46pme+3x7fnWPSIRT/LN8Hr+X9/1TQM7GTQaNiBXyFJCzcRNxGAHQLvntiErAxhddIxDPPBx+C7zgi64pB1zxdrWj3DEBBIDfDQKoYLeArPey5IJ5Jfw8gqz3ssz1PcVu7aH6DjsDNtbWRzLJEIXJFIBlf/gWv4xgYW19ZLMwqXDC+IABhOMtyFg1yGZhEk3fukbr/BE7RwAQRuvsCT/fwL6JdfYNg/t/oAStdQVPaoEJXL1f6AAAAABJRU5ErkJggg==","fluorite":"iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAABKUlEQVR4nKWTsUvDQBTGfxEpEgdBEOLYImjdXF0E/wCXOrg4OATa1VkiQgcnV91cuvovdMzqZHCKYzNVsoTU5RzMPV4vpxR8233c+/je790Fezv7/KfWf9GNRwtWNTBJP14Sbj5e6NRz4zNxDUzSj3mvP0VIy4xeGJGD12TNF8vW4v6C58tzOX9tbIMzXuBANM0lemEEwNZwxOvDrVzo1HN0Cp3AAIy7AwDyqiCvCmk+iBfelDaBgNPzT2ZTtGkDU3rBgWib0zITbdwdiN4LI453T5nMpgK0BTE+O/RGtUC1eStBWma8bZ4APwy0zijhytFBQbQxy6dH8qoQaJpJXhUcXd8tGQhEu75Vy67TjhA0UAB5MJq4T2ttQR6HMvtTcw10+X6e9zd+AwQufUOxr07yAAAAAElFTkSuQmCC","copper_concentrate":"iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAA50lEQVR4nOWTPwtBURiHnyN1F2VxF8kghTIRu9FmsOl8hjtb7yIfxMSufATKJH9St0jdgYGyHwOOe3TdktFbZzrv7znPqfcVebvALxX7Kf0fAPU4XwMUoKTrYNdKkaB4WFi6DgDSGrIs1vXFcbZSgIgyUNJ17sHtju7iFT4lvKBNKECHn8H5YQxAtlggdc0BMOmnDYhhEHy1V55SyTQNA4DOKGkoPwFKuo5+ETD032GiYWkLbSCtodH0CXZKePo7AOKxTKoqW+zXGwAG7Yuh+h7yDz5x/wwgRGAbIwcmpASYcyA+NEbWDYfLUkuZs1GAAAAAAElFTkSuQmCC","computer":"iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAA3klEQVR4nGNUEVVnIAfENuUzLK6byMCIw4D/ePQyInNYsGmObcrHqXtx3cT/yIagG/A/timf4drth1g171u9kYEfTYyJFM3YACwM/ouaajI8f/Icq6Kv7z/C2fw//jPg9IK5iwOG5pN7DmA1FKsB6M6cvNaA4eQevPpRDXAK9UeRXL+CgYGB4T7xBsCcGzxhDsPaghT8VkMBE7rA1/cfGdYWpKAEHAz8/v6dsAG4wO/v3xlEGDkYGNBSIlEG4NLMwICUDj5yYMjBAXrcIwNYIDLy//hPdAbCZgBeRfgAAKb3SUdAtIkVAAAAAElFTkSuQmCC","silicon_wafer":"iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAA10lEQVR4nMWToQrCUBSGv8neQJRVQTAYhsV3sAiGBfuqwSY+gCwKCxbTXsJiEsQ4bhAMFpMyWVOwXYsb27w6ZYJ/u4fz/fycc65WrzQoolIh+hcGuqImcxjtnYHc7FYAOCKIiyOzCoDtCbaTgUyalLKwIwIlDDC9nmmO3VRKPQurwMtsCcC638YCwI2TKIf4CgbwD7dUb2oG34CR4gS9ofcRvBdHQl/Eby1xidLo2JRbJgBWt/YEAoS+4LSYw2MTWuaUpdGxlVEjJWGVARQ8pKeGPP3/M90BqAFVZMG4yV4AAAAASUVORK5CYII=","copper_wire":"iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAA30lEQVR4nGNUEVVnoASwoPH/I7EZSTXg/+YFuXCOb8Lk/zgMgVnCyMDAwMBEwIL/6DjMWIpBU4wbbhDMBf83L8hleHn/PlxnmLEUQ16lPoaJk9ov4vQCBri2bTeDgroYw4Obr+A0A4MYihpCXiAIUAzYteUcQ+/0/eQb4OZjhCJ56goDw4Obr1BovAYwMDAwFGc6kuQCvIF44yEjAwPDfxRaSoaAC0gFjEh54X+YsRRcYtXZZ1g1hBlLMVx+/JHh+quvDAwMDIx4vcCAJSmvOvsMJSkzouVGijIT0ZqQAQARZEZ5YaxuVgAAAABJRU5ErkJggg==","steel_beam":"iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAw0lEQVR4nGNUEVVnoASwEKHmPw5xRmIM+N+yoBurRE1C6X8GBgZGRjxe+B/blI9VYnHdRLgLmCjRjMsAnJp3bN4FV4PLAIKaWxZ0M0DD5T8DAwMDchgQ1Ozh64bhDZgB/41jAxgYGBgYAp2tGRgYGBjW7z3KwMDAwPDoxk2cmhkYENHIeHbxhv8wA9bvPQrXiE8zAwNqGKBIEKMZ3QCMMCCkmYEBSxigg7OLN+DUjGwAAwOBNI8LIOcFvApxAVxJmWgAAD3MR05BwieTAAAAAElFTkSuQmCC","uranium_ore":"iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAABS0lEQVR4nKWTMUvDQBiGn0gFxRQcmiEQOgRR273gT3DtUOhW0FlcuhQcAnXq1u5Ojv4Nh4I4FAoKRboEbohQoQULDZxDe8clvYrgu91L8t73Pd99zol3xn9U2OFLi+f8NUDWB0HGeH4skry8SVtIPkDWBwGjyUwb03EKboJXq1hD9qwNbHR1ecrT/bU+e7UK5NpzchBl6h8DsH/+rc3SIgRAxIKC+MKswqxAAjQ6Ln7gU1qErN4PKS1CRCy4jQ6sVSoGGtxoMqN4sWEwLCNiQaPj8vqR4Ac+yboCzSIDUcGbjlMAVpuflf/pJoQ3R8yHZQ10C2Kv2bKW2mu26LarTMcpIhZbLeibG3cPdNtV+tESgcj4sAaq/EyAOft+tNxqS00iL93CfFjW5E0pXyk/DfMd6Afi1SrmzHd5Tj7AlDQ/+sXbuY22zbNu4w+9eYh9NUjgMQAAAABJRU5ErkJggg==","steel_ingot":"iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAoUlEQVR4nGNUEVVnoAQwUaR7UBjAgkP8Px49jIQM+L9411KcumPdov8jG8KIFgv/F+9ayrDrxCmcBly7/ZDh7OINcJcghwGGZmU3VwwDtFTlGYxjAxgYoN6EueC/qKkmTlvRwfMnzxlYnn9gYGBgYESJBTHXLKINgQEUA17tnkayAfBYeP7kOcmakQ1gZHn+AV/cYwOMKC5gQEsgxIKBzwsAvHMoHuXLu+sAAAAASUVORK5CYII=","carbon_dust":"iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAA7UlEQVR4nOWSvWrDMBRGj0INFRncDoa2dAyEzqZ49eAH8Av4TTNkTZcOGZohY3A8FGwNRgYPyhJfrLQ1hIy9oOGK+x2OftQiWnJLzW5K/w+AO6+rAQ5wcZFj7tUk6O63cFzk0swfQ6LXZ/bbHWHnHKCmABLerNayud/u6K3FaP0DMpsKN2UlFoHWAJxn5Dhq9BNd9P7G8XAEIMlSz6IpK4GEnWOwGAxcXOR8fXxKYBxOspSHlyfpv10nFt4rjIcG/UtYb62YeIDNak1bG9rakGQpgdbSN2VFWxsAAq3prRWAdwdcVwr8Z1R/DE7WCb85X1AFf9u/AAAAAElFTkSuQmCC","limestone":"iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAABNElEQVR4nKWTMWrDQBBFn+IcIE3ARVAKJxhyAGNIGXCfA+QGgUDagItA2oDB+AIijcGQWp3USBjcCgkJzEpmr6EUZuXdlRQCmW7/7sz8/2fHubkc858478HrDsz5a4E6SkMDWK03ePNF3VXEsSTUURpSlFUDCCkByMoD3nzRYnLWRUvFhYyN89P7C1jyWhKePz4BeHy4R+ACMNwHZIMRSS5aTXQJNUCUhqzWm+bx3e21kbjzvg0ZikFjXFFWzKYTZtMJfrwlyQXLt1fgaObu1MwBywNlnpASIWWTXJQVRVkxdq/w/C/Di5aJtnE2rgrbEk6dcRnuA4LBqIXD0VA9rWGgz15P1vGsPBh3BgM/3gKQ5MJwXuHqzo7WGOH4YZJcqJH1YY5dQI9af/QL1ruNXZvXuY0/9MOTB4H+pIAAAAAASUVORK5CYII=","flour":"iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAwUlEQVR4nGNUEVVnoAQwUaSbgYGBBY/cfxzijMQY8P/4jUMYgm9OrGbwTZj8H9kQRixh8P/4jUMMdx49xmqywLMTDL4Jk+EuQTfg//Ebhxj+vDiFw2EQ8OHBQ7ghtAnEjF3seDV1qCHYOF0w02gbnFbRl8RpGE4D0s95MfTztzMwMDAw3Ln4HKcBWL0ww+0nlFXE8B+FDwEfHhDhAmIByQZ8ePAQhY81IW1ekIvXEHwJCW4IAYfAkzKuvMCIQxwDAADoWTcjKaFjSwAAAABJRU5ErkJggg==","sugar":"iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAA20lEQVR4nGNUEVVnoAQwUaSbGgaw4JH7T0AvIz4D/h+/cYjhzqPHDLtOnGLICgvGYMe6Rf9nYGBgZMQSiP9jm/LxWr1k8QmG/7dPMjAwMDCih8H/4zcOMbhZmDEwMDAwZIUFY7CXLD6BooEJXTM+Z8dlT8IMCKgX/mtXTWZ4e/4iTme/vHMZzv707BYD79f3WL1AECBrZmBAi4X1/XEMHRdfMTAwMDBU6IvBxQMLF2HVjGEATCEDAwNDIAGbMQy4tnoJXqdj04xsAOP/2yeJSnm4DMCpgBCgODMBAN3iY7VrONSuAAAAAElFTkSuQmCC","nylon_gear":"iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAA/UlEQVR4nKWTMQrCQBBF34oHsBFLDQieQvAAHsMj2IuteAR7i7T2hlgkpBdiFe0ipPAAgdg4S3bDiOCHhd2d+TN//7BmOpzxD3rKffNZ2vlrgSbJY5I8tkTv7KCvSavLTEjUZaalOQpUma/7Ay3PfExspFtbwe0cATAKAgaTsROfL9YApu+TBLdzxGp7AiDJY6o0tLFnUdi9aY3Rqrged0I27dj1uANwYtoYf4YUaJI8pi4zqjRkFASdMUp3gMNmKbHuGMWsKg1pP0mD44FsLtGe1/3hmAX27ZbrK7CGqe3cPOCLic+iYLU9+V271ZTfKCp8VcZP1P6Cn9ghCt6V0nXV34VSjgAAAABJRU5ErkJggg==","copper_cathode":"iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAmElEQVR4nGNUEVVnoAQwUaSbGgawILH/k6iXEdmA/4t3LSVJd6xb9H8GBgZGuAsmLF5NogOgzkCKhf+Ldy1lUPy0hOHb3Ys4NTy4+Yohbd4fBgaoFzACEZ9mbIBgLHAp61NmwLe7F/EaQlQ6wOctrAYQcjZBAwg5Gxkgp0SG7yviGR7AODd3E2UAI1puJDY5M2J1AbIEsQAA4qommCwdEhkAAAAASUVORK5CYII=","paper":"iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAvElEQVR4nGNUEVVnoAQwUaR7UBjAgkP8PxF6GXEZ8P/4jUNwTsfFVwwMDAwMdy4+Z5gTpw8Xt9Sw+8/AwMCI7gWiNO89cRLORjaAZM3IXvi/eNdShjuPHkM0H3jHwMDAwPD2/EWG7kJHuPjDZ88w/AsPA1RJDgbs4hBw89ETTAPkpaQQKm69Y8Am/vDZM4abj54wLK6byMCAHgvEuABdM8kuqEkoRdHMwMDAwIiUmYhOPMiABZ8kMYDivAAAeJxVHejPuTUAAAAASUVORK5CYII=","furniture":"iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAvUlEQVR4nKWTMQ6DMAxFv1Ho0rl0LEMlWqlzpp4GcSrOw8SMVFZGkDp2YnAnaBLiFIRHf/1nx3boesqwJ6JdbgBKyHPAQ/8AXOYKdbMU2o5Q9SObEBcwm/VDaiy2IJGjbo4JwGWuUGh/62bcLoxCq7mgNMQgqO1+c1wA/G+XweIdpFkSJkkdTBXqZlgFIOOU+XmOV5kAoOpHACCrgzcf8Bo+oumeHE2dAHkL5MmxTyfnN1pnKkAs3d1CyOzVv5qZNJwIkBPgAAAAAElFTkSuQmCC","control_panel":"iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAA8klEQVR4nGNUEVVnoAQwUaSbgYGBBY/cfwJ6GfEZ8N9/5Rq8ujeGh/xnYGBgxGbAf/+VaxjuXHzOcKwvj2HyWgOG3OALDAwMDAxWRZMYGBgYGK6tXgJXjG4AXPOcOH2GFIZJDM7K+gxWRRfhCpA1MzCgBuJ//5VrGEx5WhkirecxpCy6yNBwookhZdFFhplG27BqZmBgYGCERuN/7arJDG/PX8RQAAMv71yGsz89u8XA+/U9AwMDAyPJ0YisGd0LJGvGagDMqeg0Ns0MDEhhwKhqjtf2/7dPYmhmYEBEI+P/2yeJSnm4DMCpgBCgODNRbAAAo6lXRL5FjHsAAAAASUVORK5CYII=","ammonium_nitrate":"iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAABAElEQVR4nOWSMWrDMBSGP5VeobOXmhavGexiyKILxBi8+QJeClmz9QQdQi6QLSG4F9BiMLaHrsbgLm4h11CXWNSNMYSM+UEIHnqf/qdf4vHhiWt0d1X3bQD0aV0M0IAumoz47XUSJEZi1EWT8fX9Q3c8kqocx7ZIopCX5zmAmHKgZ/ECVVa8b/emWLcdm92BWbzo3YwCdNFkBNInVflgD6RPEoU4tnUGGThQZWWaeqUqR3oum92Buu1Yr5ajb6BP5MHN0nNRZWVAjm2ZkT63HwDCOAikb+g9pHckPdeMARjQmQPHtqjbbnAgiUJjv9d6tTSJ/I1x8sOMSADc/y9cql9LEmxxtnpxWQAAAABJRU5ErkJggg==","bearing":"iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAABNElEQVR4nKVTMUvDQBT+TvwL2UQ6BLJ1K+laCh27CEIpJThqf4LgqqtD3UuRBsHlIEshFFxysYWuCp1SlxDyG55L7ugldyL0gxDy7n3fe997OeY6Hk7BuSVOljj7jwAlXx+N4D47YDIYU12E1Swocqc31ASW8xkAYDIY6524jicfKsqcijKnVtunMOIURpyKMqcw4tRq+5TstpTstuQ6Hkne2V+Vv7MfvLy9q+9RMAUALFavQDUnbQad3hBPj/eKLNHv+tisOWKRYhRMcXMbqDPjFiR58fAMALi7vjKlAYCyoFWzwXTW6CAWKbzLC/S7fqNyLFK7wD47YDmfqUFt1lxLlMM99n9sgVX7VfuORaoqyrckV7NhgOFHqlakOpEwkU0CSmQlPht+62SbAHDiZTIm2vALX5CAuYVXZlMAAAAASUVORK5CYII=","cardboard":"iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAxUlEQVR4nGNUEVVnoAQwUaSbGgaw4BD/T4ReRlwG/D98oAdV5Zu9DP9FnFHEbB1K/jMwMDCiG/D/8IEehg8PHsIFBHnuMLz/osLA8AUhdu3QYTibiSjNSABZM7IX/s+p92G4uf8AXEJD9y/DjcvMDAwM9+Fibx8/YUAH1I3Gt4+fYLUFHZy9+Aq3C4RlZRgYGBigzseuedXZZwwM0GhEMQCmGZ/NyJoZGJDSATFOR9fMwMDAwIiUmYhOfciABZ8kMYDiaAQASkZHWVApEU8AAAAASUVORK5CYII=","cement":"iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAArUlEQVR4nGNUEVVnoAQwUaSbgYGBBY3/n0h9jNgM+L9411KGXSdOMbhZmOGlF9dN/A8zBMML6nIyDA+fPcNJX7v9EEU9SWFw89ETDDH0MGCQuH8QpwESDAwM19C0YBjAwMDAsGvLOQwxNx8jrIZiNQCXYqIMeKFoj1MxJAwoCERsgGgDsMUAVVzAiJaZ/hvHBuDVcHbxBgYGpKSMbgADA+H8wIjMwRaNjFjEcAIAK8Q6iqGvxa8AAAAASUVORK5CYII=","toys":"iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAA60lEQVR4nGNUEVVnoAQwUaQbZoCoqSbZBjBi8cJ/mBwxBrCga4a55vXp6//RDPmPppYRmwEMz588x2byfwnPFBSBF9vn/GdgYGAkFIj/YTYLG+rDBV/euYzVC/8bpTkZGBh+QnjSnHCJ+qffGRgYGBjW98cxBBYuQrGBBVmzljoPhhOu3fzC0CjNybCKgQFDM7oLGK7d/ILTL2/PX8QqDovG/7s6pXBqxgbcyp8xMDAwMCKng/+ippoMdy7fYOD/AYkxAnxGZBcwMDAw/P/IAYl2mAYCfIx0wMj/4z9KKiTERzcARYJIPuW5EQDbT1Hzj9cVDQAAAABJRU5ErkJggg==","pvc":"iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAo0lEQVR4nGNUEVVnoAQwUaSbGgawYBH7T6ReRmwG/D9+4xDD3hMnGRgYGBicLcxx6rbUsPvPwMDAiOyF/8dvHGJgYGBgWL/3KJGOwBIGfrHpcENgLsEHsIUBCtj54RNpLiAVoLgAm5Pv7tpNmgvys5MYGBgYGAKdrRluPnpC0AWMaEn5f8uCbjgHX2ycXbyBgYGBgRHdAAYGChMSXIJYMPCZCQAdrylPX6d6yAAAAABJRU5ErkJggg==","iron_ingot":"iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAnElEQVR4nGNUEVVnoAQwUaR7UBjAgkP8Px49jIQM+H/8xiGcui017P4jG8KIFgv/j984xHDn0WOcBuw6cYphcd1EuEuQwwBDs4qcLIYBbhZmDLFN+QwMUG/CXPAfKkgUuHb7IcPZxRsYGBgYGFFiQV1OhmhDYADFgJuPnpBsADwWdmzeRbJmBgbUWMAX91j1oriAAS2BEAsGPi8AAPfnKCuZT3DYAAAAAElFTkSuQmCC","meat_pie":"iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAA/UlEQVR4nGNUEVVnoAQwUaSbGgawYBH7j0c9IyEX/D+yxpNhVhILAzYam+GMSIH4H6qI4b+IMwMDAwPD95N9KIq5lPUZbEK2o7iECVnztW27Iaa+2cuwsKwCrnHV2lcMDAwMDNe27WbY1SmF4hK4F65t282g5eXK8O3uRYZvdy8yhAWLwTWa6UAMUVAXY3hw8xVuL8xKYmFQUBdDUYCuIW3eH+xeaFnQzfDKrp3hwc1XDFzK+igaYYbO/O3DYBwbgOIFFBe0LOiGa7r56AmKzdduP2RgYGBgOLt4A1YXkA2QDWCsSSjFqgiX7QwMqF6AAZJSIrakjKEIH6A4DABXg10KgoevYAAAAABJRU5ErkJggg==","butter":"iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAz0lEQVR4nGNUEVVnoAQwUaSbGgaw4JH7j0eOkZAB/4/fOIRTt6WG3X+YIdgM+H/8xiGGPy9OMTC+2QsREHGGS34/2YeiGN0AuGZ0jdg0oxvw//CBHoa/V9oRHkQC3+5eZGBgYGB4cPMVijhJsfDg5iuGtHl/GBiQApFoA5A0MzAgxRAjUkr8v6tTCqcBvP4r4Ow7jx4zxLpFMzAwMDAyoiVlvNGHrpmBAdULJGtmYEDEwv/Fu5Yy3Hn0GK8B6JoZGNDCAK9uqHp0ARZ8ksQAAF+jTk6okaUaAAAAAElFTkSuQmCC","photoresist":"iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAzklEQVR4nGNUEVVngAHj2ACGs4s3MOAD6GoYkQ1AA//R+IzYFLHg0mwcG4AicHbxhv/YDMHlgv9/JAVQbXr+AasrcLmAgeX5B4YUM4j0nFN/cCnD6oL/R9Z4MlzbthtFcNFWRoYjL39juIKJGM0MDAwMcd7/GWzEWRkY0AIXpxc04zpQ+NcXVWBVh+4CFHBz/wGGm/sP4FOC2wUMDAwM6o4OeDXjNQCXk9EBXi/QxQCs6QAaXRgAWzrAFgaMR17+Rs9IcDl0AVyBiDXnYQMAoB451ahjDKoAAAAASUVORK5CYII=","animal_feed":"iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAA1UlEQVR4nGNUEVVnoAQwUaSbgYGBBYvYfzzqGQm54H+KGQvDrk4pBmw01PD/uAz4v3lBLoaVCWWucPauTimGziQDFFcyIgUiVgPQwcv79xlSGrfAvcOIFgv/Ny/IZXh5/z5WzW8fP2Eon3cBrhmrF2Ca3z5+gmGAsKwMhhdwRqOwrAyKzbgAzACsTt8qfAHDMHRX4HTBVuELDBdvv4cbQsgFGM71fmvAoK8qyOD91gBDDq8ByM5F1gyTQzcEJR1A/UYQIEclRjogygSkdICemTAyCyEAAOThVCreungRAAAAAElFTkSuQmCC","sulfur":"iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAABS0lEQVR4nKWTv2rCQBzHP2nN4tBFW4IuggWxFHwIqUOfwMmhg68gPoEKwQfo4DN0clACgXRxFEToYNrJkpJZF+U6mBx3iSkt/U133O/3ve+fO+P2usZ/KveLHqGsjb8ACADPtQHYL8a0eluRBDEyJIh4MDB9rM93AHabJa3eVmNy8RP3wPQpF9py//H2leo5x0B4rq3dLIpN9ouxbFBZJAEEwPPTyZq7xwdJPWbQnRw0CaqJUjecTFtP51RqN8lhrXLqcGD68sCqNqiwlLq7kwOea6fSSJlYLrSl9ny1AUC9M8RzbYzQSTGQALFJx9UAUWwCsJ7OqXeGBKaPETpc3vfJVxvMRiXpVwxgRM6eNqEjjQMko+NqwG6z1OLUXuLV6wu7BMXA9LGidQyqJnE2xtmoJF2P6GpmosSY+ZTjc/TPpA2nJGQ0pX6gWt+m6I74Ro8hZgAAAABJRU5ErkJggg==","petroleum_coke":"iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAABKElEQVR4nKWSPU/CUBSGn/oRmjjYkGrixAIxsuJ/cDJhdMHJkcQf4L9xMk6uDQwkTsyuuAImlVwGyO10HdpzvdwWjOEszWnPe855n9OgeXbJPnGwl1oadHrdfwujWv4MKiyYP7SBmxz5YtlmnQx4//rm5v7O5rPlCpVh3CaVDNqtBh+HxzYfD0dc9x+YaF1ex7Ngohqk9Yh4oZhoTTMMN/I4CDdslBoApCafVBT7+VYG1v/n6xsqQ4qNcCjeVzIwnV6XdqvBeDgirUcy1QAkzy+skwG3T49yPnspsWC9A6jpvET/4vTEgo0Xym4oGwQqKz5M59aTXMOlLzB3QgS4Os8nutcQoQvT/5EEjpktVyitUYVAZb9XcSH6DWyByjBVAj+2NdgpcuMHxiqDR6KnlVoAAAAASUVORK5CYII=","prefab_house":"iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAA2UlEQVR4nGNUEVVnIBWImmoyvD59nYGBgYGBkUgD/kNpRnQJJiI0/hc11WQQNdVENogoA/6vdhJlaJTmxGsDLi/8X+0kynDt5hcUwfqn3xkY0LyBzQVYNTMwMMBcg+INdANwasZlCLIBBDXDQCC/INwQFmTNy87+YWBg4CBoADJADsT/hw/0ENTw4cFDBt+EyQwM0MDECMSelwoMPS8VUMQmF/cxTC7uw2og1nRw5+Jzgi6BARZ0gRLxBwwMbkTrJ5iU4SAlDLs4ekrESOs4ADw1onsBI7cRAgCOpz35ecF5XAAAAABJRU5ErkJggg==","sawdust":"iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAA5ElEQVR4nOWSPQrCMBSAv1gnZ10cXBTqIkJPoLh6DO8hjkLxBB7DQQRpoJOLIC52cKmrc500DpqY1lIURx9kyN/3vrwX0aq5/BKln27/B0A9x9cABahQ+szHw0KQyGmjCqX/2DyvUdUBAFEgGU0WAKLIQIXS57KZIc5rA4kCidvv2Ta5AJO50uwCkBx3ALQ7V6JAArCa1lOQtxrozKo6MCAAt98DIE681HkNMOpZkDax509T9WZgZ9TFy643KlvzHICynfGwd8yheO8AjtHXl+LE43ZavkytNhZ+mJwQKQMy/f007v/jV1WJJFQWAAAAAElFTkSuQmCC","slag":"iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAABUklEQVR4nKWSMUvDUBSFv1Q7O7kEpEMtQiFToe0oKE7dhCwunf0VDp3soODgaEVwaAYpuIgKLg4WOmggpYSCaUqHbhlaKKHEoSbkJY1FeqcL951z7znnSbvbe6xTqbXQwOaKuRfqpf8QeAC1Rh2Ar6sLmp2RTyYQSUs88HxgbzDEMC0A8rkMs5ZGszMSSKIeeLVGnd5gyEG5hGFaqOlvAAzTop8vohZkQVr4ggB8VC5yeafFdGWNNrrt0B1PgitSUTAQA3+8vAV9tZITZrEYb65vY5tLh/tkjTYAjUdTmAkpGKaFMneZPj2jb6RR5i7VSo7O5xiA+9EUJULue+CpBRnddjg5PwMWCcxaGrrtoOxsAcT0hyVIv/EAkJFlTtVj+vnin+CoBKk7nni9wZCH13dgYd507vrAGDgsIZDhl247AEu3JhGA+PcTtyZJWPl4Wf0ACIuNuN7G47oAAAAASUVORK5CYII=","lard":"iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAuUlEQVR4nGNUEVVnoAQwUaSbgYGBBYf4fxzijMQY8P/4jUMoAn9enGL48OAhg2/C5P/ohqB7AUXznxenGP68OAXnb16Qi+E6ZAMwNGMD6IbgCgMGFgkzhjuPHiMEpCSRZCcj1CFrgml4+OwZhoE3Hz3BbhEyp+PAOyiLA0Ph2/NfsRpA3XRQ4SDEwMCAwwsc3HD24u1UdAFWA+SlpIg2AMULExavJtkFjGi5EVcewNCH1QUMWDILIQAAUeM6uveyHiYAAAAASUVORK5CYII=","display":"iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAzElEQVR4nGNUEVVnoAQwUaSbgYGBBYn9n0S9jMgG/P8jKUCazc8//GdgYGBEdgFD8IQ5GAoN5TkYGBgYGM4//AEXmxvmwyDCCBFHMeDOxecomkP9FBkYGBgYVm+6j9MlOAORGM04DSBWMwMDmhfenr/IwMDAwDADShMDKE4HjNCU+P/N/x+E1KIAaCzAo5FRhJEDIyGJmmoyMDAwMLw+fR2r5QwMqF5gRMJwzWhsFDXIXkAGOFMly/MPcJvhYticBk2mOJ1NyACsCnEBAGeoLWgaZBHQAAAAAElFTkSuQmCC","coal":"iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAABWElEQVR4nKWTsUvDUBDGf08qpHSIhQriLPgH5H9ouxQy1iEVXCu6i6urW3GUTh06dZVSOlpXlwScQmk6CG2GkkCH52D6zEvaKnjTwd13fN93d+Ls+Jz/ROEPPTKVi2zx4BegtBwby7EJDZEdtpeBtBwbAN/1CKYBpbJJuAgxYynTTPYxwHc9bttX9LodANZRlOsRW0yUlmPjux71RpXnpy4Aq0WoGsxYsmGRHSABPmUMwNHpiQZeRxEVYSgw6B4o3QCj/oDlbM5hsZgFa1FIg33XU4VS2WSV0l0RBpZjM+oPNCNzJj4+3FNvVNUQgFqrieXYTIbjHAM1YNQfAPDy+qaMW87m1FpNfNdjMhzT63a4vrvRbmIjQSS0troeTAMALi7brBbht6zED+2QPt7dHMW0LxtwehNb1xgaQjUmdDUz2bFGVTBjKROKSho/K9QeatcviB15Lr4AxMCSoTNIa3YAAAAASUVORK5CYII=","charcoal":"iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAABGklEQVR4nKWTMUvDUBSFvysWErMITQYRnIQacBGJrg7+AP+Av7BT91JcnV0c3Ax9HSJtwfS1VHguyUueSTGQbDnvvMN3z03kMhrR5znqdRs4PqCbP+/SlcAAJkpioiTm5+yU2+entsAqudaBycyW+O6Gi6sRs/GEvdbWGIrXSlIfQULxDMBsPAFgt8mr08D7l8BSlJfPg+EhckvTKLFAJTtxjCZKYgBUqljNFxS0Ug9wTIPlmkxrQvFMlMSoVJEv104vUG3BZGaLShUfb++s5otGB/ePDwAMfN/RywAJxXNM1/jWpFJlt/L9lTkETgev0xf2WrPb5HwGQ6fEUq9pAi3fQVki1c4P6c4IdozCIB30RkAjvYPe/2/8BQ2CcWEXKx9TAAAAAElFTkSuQmCC","copper_foil":"iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAvElEQVR4nGNUEVVnoAQwUaSbgYGBBYvYfyL1MmIz4P+RNZ4IjogzTt22DiX/GRgYGJEN+H9kjSfDt7sXGRgYGBi4lPUZGN/sJegMlDD4dvciQ37vR4b83o9wgwgBbGGAYiBJLiAHoLiAS1mfYWIxIgyubdtNkgGMNiHbUWLh1BXCLmBESokomrEBm5DtKHrRXUBsyDMic2CB+H9XpxReXW7lzzA0o7jgwc1XxNiO6RzkMCCkFpsgCyEFhAAAORc0MjwTQHgAAAAASUVORK5CYII=","zirconium_carbide":"iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAABO0lEQVR4nN2TsUsCYRiHn5MmHS4HhzscD9LA6VBcXRwPl4TEj/6AhougIXI6cnVzapJIh6ZwCQlqbRbBwJYIHeUGpSD8GsoPNY8It37Tywff874PvK9mxXbYJKGNfv9/gAyofwVIQMbSSVV/GNuLkCXYKkAKz0V4LoNuH1sUEJ4LQNE2WQNbAkjhubzfXHPb7mClErz0n8hnMwA0h1NsUWAy9oMV8tkM9yEdgEG3D0D79AQjbjAZ+zzePRCJ6msBsmibHJ+dA1CrVrBSCQAueiMAIlGdkhkG4LJzpTTUBM+7GdV1DsrNfKxUglq1ghE3aA6naqofCkdiT3XNzb485zqOUwZQE8xBANr3MclYOsnodUSrUWf/4JCSGaY5nDIZ+0verUYdxymjv0kATVu4xsBlCYgGsLX68Nd8AlHhZ3Fi/XdJAAAAAElFTkSuQmCC","canned_stew":"iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAA5klEQVR4nGNUEVVnoAQw4ZH7j4QxQMuCbgYGBgYGRjQXwBUfv3EILmipYYeshhGFg2TAf5imO48eY9j48NkzBgYGBoaahFIUQ/B5gSjAgsyZtmotnK0uJwNnr997lDgD1OVkGJwtzBkYGBgY9p44CRfXUpWHs8/iNWBRF8OTRRD235tf4OIqDAwMF75wYHUBdcNAoq4cwUZTaPTgIQMDAwPD+oTJuA140dQJZ19D8gIDA728sMkhCsFxQDCv3X6I4CzegNsAXNGIDNCjEWdewANQ8gJ6GDASgRkYGBgYYpvyGRgYGBgA99U8F90EXBQAAAAASUVORK5CYII=","crate":"iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAsklEQVR4nGNUEVVnoAQwUaSbGgaw4BD/T4ReRlwG/D+yxpOgbpuQ7f8ZGBgY0Q34H2YsxTCp/SJezcb6YnA2sgH/j6zxZPh2F7/m8zfFUPgwA/7PSmJhuLZtN17N7xl0MMRQvMAk64FV47/HO3AaSjAa/z3egdNgggbg0nz24iv8BsCcjEvzqrPPGBig6QDDAHxORtfMwIAWiDCbcQUaumYGBgYGRqTcSHTyRQYs+CSJAQAoTTtSjJAFwAAAAABJRU5ErkJggg==","zircaloy_tube":"iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAqUlEQVR4nKXTIQ7CMBSA4b+EKyA31YQEhQOH4BycYTdAEBwKgyZpaki4QCWGK4BkIbtGUYytA/qaPd3/S8V7So/G9JlB4nvfB/DG2Q4iBbxxlkdVsT3uWogEqGOAe/lktSlqJAZ0YgCz3gOoGBCN/wGi+Bcgjr8BSXEIJMdNwBtn0XmWFLd+oPOMyXTBcj4TxwCqcUz+ertwOJ3FcQjAZ0VFMcAwBKXhe16xLWhF5Yl++wAAAABJRU5ErkJggg==","crushed_iron":"iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAABNklEQVR4nN2TMUvDQBiGn0o7d7KDUGiNRRBqhYBj8wdu6NQlFIqbg4OLaxxcxB/gkiFLly4uWVRcCi6BCqGQpViEdAiFDl1cTjinHk1tEOnmO70c3PO978dd7mD3kG20s9Xt/w9QGf5XgALU7dmJ9m1zbxWSgq0DlOsIXEfg+WOWHsDstNgASwGU6wjuJ3nm8ZSuqDGPpyRVCwAjCnAdwSheZFdIqhbtwgcAnj8G4OHlFbNRYhQvePLfqJeLGwHK7LQoDHoAyKZNV9QA+Hx8BqBeLvJ+dArAjXena+gE5/tfeuoS1JcVuqKGbNqYjRJGFOhUPyokVUtP7csKgK7Tu7oG0AmWoBSgMOgxDGfIpo0RBfRlhWE4w/PH1MtFhuEMIwo4vrhMLTK38hszH0uGcgD59YO/6hs03W+TuUcyZgAAAABJRU5ErkJggg==","motor":"iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAy0lEQVR4nGNUEVVnoAQwUaSbGgawYBH7j8ZnJMWA/0fWeKII2IRs/4/PEAwXfLt7EYWfYsbCMOfUH2RXoRjGiBQLGLYjgwNfnBjW7z3KcHbxBhRDYIH4/8gaT4Zvdy8yLOjajZVGA//RDSAaLN61lGHxrqVwQ1DC4MHNV7hpcYiaXSdOoRiILRrxu6BuIozJyMCAFogpZoTNm3PqD1wzhgs2/ldlYGBgYHh9+jqKJlFTTWRxnNHIwIAIXfSEg0scIwxwpTicKZHizAQA6dNMToLaFO8AAAAASUVORK5CYII=","precast_girder":"iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAA40lEQVR4nGNUEVVnoASwEKnuPxYxRmIN+H/4QA+GoK1DyX8GBgZGQgb837wgl+HDg4cogg17H8PZTIQ0o4OGvY8Zzi7ewMAA9QIuA3BqRgfYDCCoGRom/7EZQFBzg7Msg61DCQMDllj4v3jXUoYPSAK7TpxiuHb7IYpm34TJcM0YLth14hTD5spShofPnjFsrixFdQUWzQwMDAyMaCnx/+JdSxkePnvGcPPRE7jtuDRjuAAbwKcZ3YD/sU35DJsrSxluPnrC8HPjagYtVXm8mrF6AZsafC5ET8p4FWMDBMOAEAAAPUFZU4WoG5UAAAAASUVORK5CYII=","potatoes":"iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAABDUlEQVR4nKWTPWrDQBBGn0JuYJIi2J0hZUR0h1SpcwBdQmcQuHOvQlYVcJfKjYUF6hTkJpBKEjYGGwy6waaJlx3rx4W2Wj523sx8M2tNH54Zcu4GRQP3HbrqibFuAVQSz4RQlxUAP5sEL8iVCemqgLqsWMyXvL2/9hTT9ED5rq0zmsHn3R4A37XBaNG6moIC+HCeBOC825NtTwB8Zge6WhC9p2HE6uu7t3wToJJ4pks/FgWjyRgH8IIcE+yEkTCysQeL+VLfs+2JC7guK37XMaPJWPggAMeiEH23gU0/BCANIy2aj9Iw0uBrKMgpKN+1Bf3fcUzdeXnEC3IuHrSO0UxwQ29sokX76dKH/8Y/8wh8N08sZN0AAAAASUVORK5CYII=","glass":"iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAu0lEQVR4nGNUEVVnoAQwUaSbGgaw4BD/T4ReRlwG/D9+4xBB3ZYadv8ZGBgYcbmAoePiKwyxCn0xBgYGBoaURRfhYugG/D9+4xBDx8VXDIbyHAznH/5gMJTnYHAX4IMbeufic4arbblwL2ANRFyasQFkF8BthxniLsCHohHddmxeQPErLluRASM0Jf7XrpqMV+Hb8xcZXmyfg2I7igvenr+IrgcFYNOM7AIGBsKJB0MzigtwKSAEBj4zAQARuj7uk5VtfAAAAABJRU5ErkJggg==","cheese":"iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAsElEQVR4nGNUEVVnoAQwUaSbGgawkKD2PxKbkRQX/GdgYPh/+EAPw+EDPQyzklhQDMPngv8MDAwMhw/0QKx8sxcukWLGwjDn1J//DAwMjNgMwKkRG0A2gCSN6Ab8J1Ujhgu+n+wjSSMMYMTCqrWvGB7cfEVQDMMFMBAWLIai0UwHVQyvC9BtCgsWY1BQx60ZxQUPbkJsg7FxgVNXUPmMSLnxP7piAoARxQUMSOmbFAAAF00/avPoWBsAAAAASUVORK5CYII=","wood_pellets":"iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAABDElEQVR4nOWSsWrCUBSGv2jHLlJqUewgCM0SUpLRzoFIxuID9AG6lj6BdNW9i2vcgkLmOBoaXBy6KQiCuLiG69JcclUC4tgDd7nnnu//f87VWvdPXFOlq6b/B0D8nYsBAhCR79K164Ug7cwaReS79HsJjmcB8NBsUrn95eV1AqAVAUTXrstB3Ujp9xJssyoffHz/KJB8BBH5rmJlMS/jeBbtTo1ZsgHg6+05i3QCYLdv4XgWupESBjEAYRCzmJeli3anpohkABH5LsPBSFEGeP80CYOYu8cGs2TDdLxWXEgHRep5WBblJMJwMGK7XDEdr7HNKrqRArBdriQ06+Uh+S0UfpgzpQHcHF9cWgevz2V0o6+s1gAAAABJRU5ErkJggg==","coke":"iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAABPUlEQVR4nKWTsUoDQRRFz4ofYLPFgqQSknxAYkoLCTaWlv6D2G67kECqFCFdkv0CizQhREhjEexXl1S7DExh4wcIY5HMc7K7EcFXDZf3LvfeN8+78Ov8p06P4KYC8/5KYKLZ4AAYjiZ8vL6ZKpIigYlmA9JcCZBsM2qNnc0qkpMqWQDTcUyyzXi4vxPMbzWhYM8rhGi+gjMALq+vBNys1gTngVWBq8K1YAD6vZDhaMJmtQaQQa10acBVIMG5/hfzJVpp+r0QkDBltkSY5orpOBb5dtiS1hp1bm67LOZLCbQUouvdrek4BqDbaYsdKGyh22kDu9Dy91TwZJsJ8WMYHRCLhTRXPD2/AD/BWdyWuw1bEuJ+x2ilD5IvvmUb+hPAc/+BfBC/1UQrbZuOYZ6roFjGbfoFO3qNVZdXeY3fn32JbovBgM4AAAAASUVORK5CYII=","borax":"iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAABNUlEQVR4nKWTMUvDQBiGn4j/oBUddCgIBd2li0H3rh3cOzvGsXQNTp2LawbX7g3pUMnUJdJOSWiGBCzkBwTSIea4JNcg+E3Hw9177/fefdrtRZ//1PkJniuY9leBfL11KsCzTMbTRa4S0Wot5OutQxa7AqRBCEDi+4yni4aTM5UtYe/qQazvXwzmkyHU2mu04JivANzpjxCEdAcjPMsk8U0O+6h5iWwfQDdmeJbJt7MCoOP7AMrDsoAILotd+s9PAOyWNod9hG7MgCJM2JSXaVDLoAwvDULSIBSHs9gli10uez1W9nsli0aIcnAqXgqXVRFIg5Cfr0+6gxHJb+9tvCIgv33RazsXzsrFbmkDRdqdm2vq/FTJP1F8kPlkyGEf8faxoYVpdQG5cnlTCzs5jarJU07jEegukDkD4S+oAAAAAElFTkSuQmCC","steel_frame":"iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAr0lEQVR4nGNUEVVnoAQwUaSbgYGBBYn9n0S9jMgG/F+8aylJumPdov8zMDAwIruAYdeJU0Rpvnb7IZzNgi65uG4ifpub8lH4KIG4uG4isgJGNMwQ25SPYQFGLCAZghyo/7FpxmoAAwMDI5ohyJoZ0RVjhAGSIf9h3sGlGZcBuNIDVnEUA9BDGJc4zmhEloCBgthQhgmLV2OIxS7ewMDAwMDAiJSZKErKcAFSAcW5EQDjXjsUNFgKoAAAAABJRU5ErkJggg==","bread":"iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAy0lEQVR4nM2TIQ6DQBBF35IafHuDJj0CBleF5yQco4ITIHoAPKIWA44EU0FS3QOAIdmaLtmFXWiC6Vd/Z+bPzO7MivPpwh54u9R/keCw4pMOu9hKIAHKPLKqw7hQiQUsryDLPKLMI/quQR6v9F1jcOVXhby5WAUDDFWKHyQG77uG++0xiby52A8ShioFcHIdiynoQTb+er6NeOMR585foDoQYVxQt9uCuoWsHuE7Bb0DkdWjXF8NUwwgLJ/JtUCTRj/YygmLzYndf+EDkGhWfmEQlXIAAAAASUVORK5CYII=","saplings":"iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAA0UlEQVR4nGNUEVVnIAe0bDVkqPE+z8BIwID/DAwMjPgUMOHT3LLVEGYIyQb8b9lqyHD27msGpVxuvIbgcwFRAJsBMKczMDAwMOirCuJ1BU4XnL37miwXoNhOjCuwReN/BgZIPJ+9+5rh4u33DPcmf0XRg88AuAuweQHJMLghyF7AqxmXVzBcgMwJM5ZiWHX2GTaz4C7AMGBboTjD14v/sLqAW5+Jwav/JV4DGBgYGP6vdhJluHbzC4qgljoPQ+i+1yiacRmA4RVsTocBFmIV4gIAq1FKeg5t+1oAAAAASUVORK5CYII=","polysilicon":"iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAA10lEQVR4nGNUEVVnoASw4JH7j8RmJNWA/w0ntjCs3nSfgYGBgeFqW+5/XIYw4dKMDCQ8U2Au+o+uGJsBDAwMDAznH/6As19sn8PQcGILg3bVZJhBOA2AS1boi8Gcz4DsIiTXMDAwoIYB3N8NFj4M51euwekibC74j27LxvAQFIUwF6EDlFhwF+BjWI1F0fmHPwi6gIGBgYGh4+IrrIrwAbgBuGwg2gByAV4Drq1eQtAAeCCeXLCD4eWdyyiS/2+fxCkHA4xIuRE9mSKnfZxyLNgEsVmESwIAhKFMaRP/RfkAAAAASUVORK5CYII=","bare_pcb":"iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAA0klEQVR4nGNUEVVnoAQwUaSbgYGBBYn9n0S9jMgG/G/ZakiS7hrv8/8ZGBgYkV3AcPbua6I0X7z9Hs5mQZcsltJl6H12mSHz+z8UcS5lfYbeZ5cxDMMw4NvdiwwMnEwM0zlRwzcTKo4OcMZCsZQuUeI4Dfh29yJR4hhe4FLWZ2CA+hUWDrj8j9UAmEKUMMChGasBxVK6OJ0/nZMJ4sInh7AbcPH2e4a424cwNCIDdHlGpMz0n9GRHa9mZPB//08GBrSUyPh//09S8gNKXkARJAUAAIBKQFWdRcbCAAAAAElFTkSuQmCC","zirconium_sponge":"iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAABGklEQVR4nKWTPWvCUBSGn0jXBgczKDST+LEK0kBHf0EHR5euHSqu0s3u/ofgZKG74FiwCB0rOAhZrgWFSqDzddCb3pibUMg7vpz34+acWFWnTh4UcqmBqxRepvDWfwykP5skyMFwxG65kpcml0+Q/mxCIARV94ZACAIhGPtT9gcbp91MtCuYxB3vlvniA4Dnl1cAWl4Zt1FPmBg/ohK/zd9peeWI7/e6bL6+Y7OpW1DJ/V434gbDEXalFpszbkFPHvtTPhdbSsUQgFCsuc5qYEouFUOeHh+MTS3tEqXTbuI2/i5TTwbYH+xTg98fOK9Tb2DtlivuO3exZB2hWGc2iFqoJAW7UtOTo3STAaSfcUyoYNpCYigLuf/GI8t7ZH7FOYl7AAAAAElFTkSuQmCC","iron_concentrate":"iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAA9ElEQVR4nOWTsYrCQBCGv5UrREO08bpAIAdyihAQBB/gsPUFrsnb5FXyBpIHEAQLOU4rKwshlR6nTYq10AzZMwbF8ga2GGb/f75hdtVbq80zUXlK/T8M9OU8bKABHQY+76/1UqOXInEY+ABEqUvPSaSwSg4aUGUEOgx8otRlvkjwljMp/P7oPE2hgYgz4fR7B0DPaWDZ58b9z7FhYowwXyR4nJHXnQFDTALLVhwnsYGcEegw8KUjYOCvOwOG3abkTrUmFDJClLrGpVtmGcnVCN5yxtdmD0Bt9IG1iSXPiyxbsd0fxEDlfmPpgykIZRDwZ7/3xgmUT1YxRGkXOgAAAABJRU5ErkJggg==","copper_anode":"iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAArElEQVR4nGNUEVVnoAQwUaSbGgawILH/k6iXEdmA/7s6pYjWuWrtK4Y5p/78Z2BgYGRBFmRgYGAICxZjeHDzFVaNp65gisHCgHHOqT8Mc079QZFctJURQwOSOkZkA+ACyCDOGxEsaIbBOThjAd12ZMOQAU4DcGkg2gBcLiHKAGRNhFyC1QBinc/AgJoSGRgYEOmBWMCIJTcSsh4lUJgYGBgYUsxY0BXgwwzIegAxKC447FVHTgAAAABJRU5ErkJggg==","wheat":"iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAABEElEQVR4nKWTMWoCURCGvwmCsLWx2EpYYauwFzAQEDyBeICQIwieYcEThJzAWiJsEATrFEtA2EJYCFiITRrB6qVxZffNWzRkqvfPvPnnn5n3pHsf8h+7s7D5I64QmPVqWr50DVcIzHo1RQ5Lkti/CSsFclhy3KZ4QURxuQ67FEhvuMALIo7blMenMYDCAL3hAkBcM8C0+nhBRBL7mFb/4j/37rQygZQrFZLL58FkV6muFBStAGzePwDIs31tMkDDJettBl/fTZj/AE0e0toO3AQvI8izE52wTZ7t6YQw+3QTqJeYxP45qc1gsruQ2Pt3Eahk216fG4qkosBKFodPKRHrNxYBqfGpuD1EtSbLp+K/3/WNy77h7QEAAAAASUVORK5CYII=","asphalt":"iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAzUlEQVR4nGNUEVVnoAQwUaSbGgaw4JH7T0AvIz4D/ouaauLV/fr09f8MDAyM2Az4L2qqyfD8yXMGBgYGhsTMeAYGBgaG+dMXwhV8ePaCQYSRgwGbC+Ca0TWauzgwnNxzgOHDsxeo/kCKRrhmmGJ0gKwZ6gJGmAH//0gKMHx9/xGnn39//w5n//z2lUGaW5iBgYGBkahoVNHVwKqZgQFLOkBWDAN3Lt/AqhmrATDFhGzGagC67ciGYdPMwIAWCxhuR1OLTZCFkAJCgOLMBAAjREeVuZbGFQAAAABJRU5ErkJggg==","hog":"iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAA6klEQVR4nGNUEVVnoAQwUaQbhwH/oZgowIKueZFNAQMDAwND3JEJuAxhxGcAAwMDA8Odt18ZDh/owarb1qEEZjAjAwMDAyNSIP4/fKCH4cf6T4RczcARyMdg61DCwMDAwAgLA7jTGRgYGAwnVOE14H7NEzgbHoh33n6F236+oI2gKzAMUBHmZnh+lrDzcRnAGHdkAlEa0C1BTgeMcUcm4HUFNjmsKfH52U8MrhObGJ6f/YTCZmBgYEB3KdZ0AAO4vAUVZ8RqwJanT5C5sFT3H4c4SkKCgf/oivCJMzEwMDCEKYagm46uGac4AAISTE0EPjzdAAAAAElFTkSuQmCC","gypsum":"iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAwklEQVR4nOWSQQrCMBBFX8UrCBJouyl4LS/hzqU7LyGIlxBc2E30BlkUJC3MNeLGhDQtYunSDyHDkP/yQyarVhvmaDHL/R8A91mTAQ5w2tQcTsevoDGA06ZGmxqAUikSUE9ZMgfOG5u2C00rQqkUVoT9dgeQjSUYNfsUVgTAJwtJBk/w5qrIBxCA2+PZ63uA06bu3RzXKex8vYQUP81BDIuf0wM0bYcVwYpQFXmo/eF4X7/uARD/wteBGVEGsEwbU/UGzo1fhjM2UUYAAAAASUVORK5CYII=","pallet":"iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAn0lEQVR4nGNUEVVnoAQwUaSbGgaw4JH7T0AvIz4D/u/qlMKr26382X8GBgZGbAb8P7LGE6/mBV27Ec5Ai4X/KWb4fIUAc079YUB3AUk2wwDMgP+7OqUYvt29iFPzqrWvsIrDXfDgJkRB2rw/DLOSWDDY2JzPwEBGOkDWTLIB6JoZGBCx8B+bU5FB2jxMzcgGMDAQmfLQAQshBYQAxZkJAJziMPJeneHIAAAAAElFTkSuQmCC","ham":"iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAA7UlEQVR4nKWTsQqCQBjH/ycODkI4+AZBq8/QGzS09hLtvUPPILU0uDs0uBhB4CQKTTU2iHCDQ3AN9h13ngrWB8Lxfff7cf5P2dxf4J+yJu4X3+cngUiLBGF8INEkgUiLBPfHE/Hlqg3sMYgWKhzu9gDAaMZ6QhQAcFr6snG8veFuNwbcJxAE5iVHxh0EbgMAyLiDqK4Mgd2F85LLRuA2UtKKPER1JVSJ1YUz7mjvQxJar2aelo9xCyow1hsUTJWQgK3PL23DENANUg2RtQF5UqDeQB/cFSgSgEQKaMBA/4dEpf40Bjh0Ak0+MpP1AbC0cAM/2uvpAAAAAElFTkSuQmCC","books":"iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAA4UlEQVR4nGNUEVVnoAQwUaSbgYGBBYvYfyL0MeIy4H/gJBmCutfnPfkPMwTZC0Rpvnj7PQof5oL/SrncDGVuy/Bqjp7qyXBv8lesBjAwMDAw3Hn0GK8BnLwdDNpVEPbVttz/DAwMjIxI0fifgYGBQbtqMl5DGBgYGN6ev8jwYvscBgYGBkYUF0h4pjDMidPHqzmwcBFcM4YXiPHG5J8bGUKR+CzokgwdG/EacO3mFxQ+PBYapTkZZKatxat5l7M7Q/3T7wwMuBISIeeja2ZgYGDAiAUCgBFdgAWfJDGA4twIAGauPasU7D4uAAAAAElFTkSuQmCC","crushed_uranium":"iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAABM0lEQVR4nN2TMUvDQBiGn5MWB6+b2UKhjSCFdgoFBxdHl4ZskSIdnBQEp/4Cp46ZXYpLQUH7C1wUspZ0K0nFTQx0SLcWzqlHU1tEuvlOLwf3fO/7cScOjEO20c5Wt/8/QG3wvwIUoMrXe9qLk91lSAa2ClCub+L6JmF/xsIDGPUKa2AZgHJ9k9f7AoPRhJqTZzCa0LQbACQyxvVNplG2TSZB025QOPoAIOzPALi8eaFUzTGNFM9PX0hLrAUoo16h3esC0PFa1Jw8AO+fEQDSEuxPywA8vl3pGjrB8Xmqpy5AaVCk5uTpeC1K1RyJjHWqHxWadkNPTYMigK5zenYHoBMsQBlAu9dlPJzT8VokMiYNioyHc8L+DGkJxsM5iYx5uL3ILFIs/caNj2WDBEBu9eCv+ga462l/waB8ywAAAABJRU5ErkJggg==","cake":"iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAA2klEQVR4nGNUEVVnoAQwEZD/D8UkGQDT9H9boThDozQnXoNY0DQyHL9xiIGBgYHhy/Q9DMdWdTMwMDAw7M6vY2BgYGBwndgEM4QRpokRGgb/YRph4Mv0PRi2PT/7iYGBgYEh7sgEuCEs+DQQAwgFIvEGcATy4VUIc75gyl/cLoAZwhHIh5WNrhnDAHSXILOxaWZgQArEH+s/YTgXGdx5+wO/Aci2KWIJD8EHDxGcBASTESkv/GdgYGA4fKAHq00fHjxk8E2YDNeHzQAUg3AARnQBFmIU4QMUJyQAx7o/uhvd6JEAAAAASUVORK5CYII=","copper_cable":"iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAA6klEQVR4nKWTsQrCMBRFT6SDW10cCiIOgi5Orn6Eg2u/ww/yA3TSxcHVwUkQRSeXjNZB6FB4DppakxSRBgIh4Z7c3Peius0eVUatkhoIfpxLYa3+AQjAMB7nG7vZwsC+QD6AGOH1eMo3s6jxEuhEihAbIMN4nAvbfTdgbUECn9gId7OF4+Bxu0NdEaYigCoN8S3+WNWJ3OtujpXL6AVs1xtjWcz03Q6grE6ULGoQtSIALvujVxSmAp4QAVSgE9EldruDPgDzaYfRZFUaonqXCQq2w1RyR4flufQJ9rBb2WntX3/BTs5JsnIZnzZ2TmL3QgMPAAAAAElFTkSuQmCC","anfo":"iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAyklEQVR4nKWTsQrCMBRFT8XR1T8QCk6ln1T6Dx2cOxT8hNJB/BBBcCydCp2qo5tD97i0kqSvieKFDLncd/JIXoLdNuQfrQRPjesr3waoIokokggrvOQbAFUkEVnVkFWNHl7yAQi0O1DXy1Ho3NTtdCarGoAAYG0HXvfHYvGz72eedIkf1YfS29EioD6U7MONFyICpmLACxEBcZ7SdgMAbTcQ5+lvAB3iKnYCJohPToAu6QnBHCQYp84lfYgkAMgfyThU38wm0Q749AY7r0oB9frjuwAAAABJRU5ErkJggg==","circuit":"iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAA+klEQVR4nGNUEVVnoAQwUaSbgYGBBYn9n0S9jMgG/A+cJEOS7vV5T/4zMDAwIruA4eLt90Rpvn/lD5yNEQZJxg0M52d/g+Mk4wYGBgYGBl2bhQzf7kRiGMaCLpCbUcagoquBwjdM5WI4uWAHVtdguGDyjC6GO5dvwPHkGV0MDAwMDIsctjEscthG2AXzzjYwnGyUZMh48hHOhwGYGF4DYGCGDD9WMXRDMAyYaJzE8BPKzj87D0XjrTWsDAwMrAysGn9wGwDTRCxAMQA5fpGB+5W3DAwMDCg2wwAjUmb6/1WOjWibuR/9YmBAS4mM3I9+kZIfUPICiiApAABkvlKHlQcDfwAAAABJRU5ErkJggg==","sand":"iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAwElEQVR4nGNUEVVnoAQwUaR7ZBjwH4pJNuA/AwPD/8MHehjm1PvgNYgRSzT+P3ygB8758OAhg4CCPMPN/QcYUhq3MDAwMDDiMwCu+cODh3DBl/fvw9nohiB7AUMzTKO4oiJcEVQN3Dss6O6HaRZQkEeXYmBgYGC4uf8ACh/mgv+HD/SgSCJ7QUBBHsUVSAGLGgvIipD9jWwYOmBBVgTTpO7owPDy/n0UQ5DB28dP4GzkWMCbYLAARhQXMKDFL7EAAFqFUBG3/VYHAAAAAElFTkSuQmCC"},"fcolor":{"iron_melt":"#FF8A3A","copper_melt":"#FFA24A","glass_melt":"#FFC870","naphtha":"#E8D9A0","benzene":"#E8E070","hydrogen":"#F0F4FF","residue":"#2B2420","nitrogen":"#B8C8F0","oxygen":"#BFE6FF","ammonia":"#C8F0E8","nitric_acid":"#F0D040","filtered_water":"#7CC8F0","chlorine":"#C8E060","caustic_soda":"#E4ECF2","ethylene":"#C8E8C0","trichlorosilane":"#D8E8C8","hydrofluoric_acid":"#C8F0D8","fluorine":"#E8F08A","sulfuric_acid":"#E8E05A","boric_acid":"#E8E8F4","zirconium_chloride":"#F0F0E0","tailings":"#8A7A5A","wastewater":"#6E7A5A","fuel_oil":"#5A3A22","steam":"#E4EAEE","molten_iron":"#FF7A22","molten_steel":"#FFC94A","copper_matte":"#E0582A","blister_copper":"#FF8C3A","sulfur_dioxide":"#D8D27A","gas_oil":"#9A6A3A","lube_oil":"#C89A30","gasoline":"#F0C850","diesel":"#D8B040","milk":"#F4F4EC","biogas":"#A8C890","pulp":"#E8DCC0","water":"#3F8FD8","crude_oil":"#1E1B24"}};
+</script>
+<script>
+// Bageland planner core: LP solve + tree building. Works in browser and node.
+(function (root) {
+  const EPS = 1e-9;
+
+  // Minimize c.x subject to A x >= b (b >= 0), x >= 0. Dense two-phase tableau simplex, Bland's rule.
+  function simplex(A, b, c) {
+    const m = A.length, n = c.length;
+    // columns: x (n), slack (m), artificial (for rows with b>0)
+    const artRows = [];
+    for (let i = 0; i < m; i++) if (b[i] > EPS) artRows.push(i);
+    const nA = artRows.length;
+    const N = n + m + nA;
+    const T = []; // m rows, each N+1 (last = rhs)
+    const basis = new Array(m);
+    for (let i = 0; i < m; i++) {
+      const row = new Float64Array(N + 1);
+      if (b[i] > EPS) {
+        for (let j = 0; j < n; j++) row[j] = A[i][j];
+        row[n + i] = -1;
+        const k = artRows.indexOf(i);
+        row[n + m + k] = 1;
+        row[N] = b[i];
+        basis[i] = n + m + k;
+      } else {
+        for (let j = 0; j < n; j++) row[j] = -A[i][j];
+        row[n + i] = 1;
+        row[N] = 0;
+        basis[i] = n + i;
+      }
+      T.push(row);
+    }
+    function pivot(r, col) {
+      const pr = T[r], pv = pr[col];
+      for (let j = 0; j <= N; j++) pr[j] /= pv;
+      for (let i = 0; i < m; i++) {
+        if (i === r) continue;
+        const f = T[i][col];
+        if (Math.abs(f) > 1e-15) {
+          const row = T[i];
+          for (let j = 0; j <= N; j++) row[j] -= f * pr[j];
+        }
+      }
+      basis[r] = col;
+    }
+    function run(cost, allowed) {
+      // reduced costs computed on the fly
+      for (let iter = 0; iter < 50000; iter++) {
+        // compute duals implicitly: reduced cost d_j = cost_j - sum_i cost_basis_i * T[i][j]
+        let enter = -1;
+        for (let j = 0; j < N; j++) {
+          if (!allowed(j)) continue;
+          let d = cost[j];
+          for (let i = 0; i < m; i++) { const cb = cost[basis[i]]; if (cb) d -= cb * T[i][j]; }
+          if (d < -1e-10) { enter = j; break; } // Bland: first improving column
+        }
+        if (enter < 0) return 'optimal';
+        let leave = -1, best = Infinity;
+        for (let i = 0; i < m; i++) {
+          const a = T[i][enter];
+          if (a > 1e-9) {
+            const ratio = T[i][N] / a;
+            if (ratio < best - 1e-12 || (Math.abs(ratio - best) <= 1e-12 && basis[i] < basis[leave])) { best = ratio; leave = i; }
+          }
+        }
+        if (leave < 0) return 'unbounded';
+        pivot(leave, enter);
+      }
+      return 'iterlimit';
+    }
+    // phase 1
+    if (nA) {
+      const c1 = new Float64Array(N);
+      for (let k = 0; k < nA; k++) c1[n + m + k] = 1;
+      run(c1, () => true);
+      let art = 0;
+      for (let i = 0; i < m; i++) if (basis[i] >= n + m) art += T[i][N];
+      if (art > 1e-7) return { status: 'infeasible' };
+      // drive remaining artificials out of basis
+      for (let i = 0; i < m; i++) {
+        if (basis[i] >= n + m) {
+          for (let j = 0; j < n + m; j++) if (Math.abs(T[i][j]) > 1e-9) { pivot(i, j); break; }
+        }
+      }
+    }
+    const c2 = new Float64Array(N);
+    for (let j = 0; j < n; j++) c2[j] = c[j];
+    const st = run(c2, j => j < n + m);
+    if (st !== 'optimal') return { status: st };
+    const x = new Float64Array(n);
+    for (let i = 0; i < m; i++) if (basis[i] < n) x[basis[i]] = T[i][N];
+    return { status: 'optimal', x };
+  }
+
+  function makeModel(D) {
+    const recipes = D.recipes.map(([id, m, t, inp, out]) => ({ id, m, t, inp, out }));
+    const byOut = {};
+    for (const r of recipes) {
+      const net = {};
+      for (const [i, n] of r.out) net[i] = (net[i] || 0) + n;
+      for (const [i, n] of r.inp) net[i] = (net[i] || 0) - n;
+      r.net = net;
+      r.outs = r.out.map(o => o[0]).filter(i => net[i] > 0);
+      r.ins = r.inp.map(o => o[0]).filter(i => net[i] < 0);
+      r.raw = r.ins.length === 0;
+      for (const i of r.outs) (byOut[i] = byOut[i] || []).push(r);
+    }
+    return { D, recipes, byOut };
+  }
+
+  // opts: {target, rate (/min), speed (multiplier), disabled:Set, objective:'machines'|'tiles'|'cost'|'raw'}
+  function solve(M, opts) {
+    const { target, rate } = opts;
+    const speed = opts.speed || 1;
+    const dis = opts.disabled || new Set();
+    // collect recipes reachable backward from target
+    const R = [], seenR = new Set(), seenI = new Set();
+    const stack = [target];
+    while (stack.length) {
+      const it = stack.pop();
+      if (seenI.has(it)) continue;
+      seenI.add(it);
+      for (const r of (M.byOut[it] || [])) {
+        if (dis.has(r.id) || seenR.has(r.id)) continue;
+        seenR.add(r.id); R.push(r);
+        for (const j of r.ins) stack.push(j);
+      }
+    }
+    const itemSet = new Set();
+    for (const r of R) for (const k in r.net) itemSet.add(k);
+    itemSet.add(target);
+    const items = [...itemSet];
+    const idx = {}; items.forEach((k, i) => idx[k] = i);
+    const perMin = r => 60 * speed / r.t;
+    const A = items.map(() => new Array(R.length).fill(0));
+    R.forEach((r, j) => { for (const k in r.net) A[idx[k]][j] = r.net[k] * perMin(r); });
+    const b = items.map(k => (k === target ? rate : 0));
+    const B = M.D.buildings;
+    const obj = opts.objective || 'machines';
+    const c = R.map(r => {
+      const bd = B[r.m];
+      let w = 1;
+      if (obj === 'tiles') w = bd[1] * bd[2];
+      else if (obj === 'cost') w = bd[3] / 100;
+      else if (obj === 'raw') w = r.raw ? 1 : 0.001;
+      return w + 1e-6; // tiny tie-break toward fewer machines
+    });
+    const res = simplex(A, b, c);
+    if (res.status !== 'optimal') return { status: res.status };
+    const x = {};
+    R.forEach((r, j) => { if (res.x[j] > 1e-9) x[r.id] = res.x[j]; });
+    // flows
+    const prod = {}, cons = {};
+    const used = R.filter(r => x[r.id]);
+    for (const r of used) {
+      const pm = perMin(r) * x[r.id];
+      for (const k in r.net) {
+        const v = r.net[k] * pm;
+        if (v > 0) prod[k] = (prod[k] || 0) + v; else cons[k] = (cons[k] || 0) - v;
+      }
+    }
+    cons[target] = (cons[target] || 0) + rate;
+    // primary output of each recipe
+    const primary = {};
+    for (const r of used) primary[r.id] = r.outs.find(k => (cons[k] || 0) > 1e-9) || r.outs[0];
+    return { status: 'optimal', x, used, prod, cons, primary, perMin, target, rate };
+  }
+
+  function buildTree(M, S) {
+    const byId = {}; for (const r of S.used) byId[r.id] = r;
+    function expand(item, rate, path) {
+      const node = { item, rate, recipes: [] };
+      if (path.includes(item)) { node.loop = true; return node; }
+      const p = S.prod[item] || 0;
+      if (p < 1e-12) { node.missing = true; return node; }
+      const producers = S.used.filter(r => r.net[item] > 0);
+      for (const r of producers) {
+        const outRate = r.net[item] * S.perMin(r) * S.x[r.id];
+        const part = rate * outRate / p;
+        if (part < 1e-9) continue;
+        const perM = r.net[item] * S.perMin(r); // this item per machine per min
+        const rn = { r, rate: part, machines: part / perM, byproduct: S.primary[r.id] !== item, children: [], also: [] };
+        if (!rn.byproduct) {
+          const scale = rn.machines * S.perMin(r);
+          for (const [k] of r.inp) if (r.net[k] < 0) rn.children.push(expand(k, -r.net[k] * scale, path.concat(item)));
+          for (const k of r.outs) if (k !== item) rn.also.push([k, r.net[k] * scale]);
+        }
+        node.recipes.push(rn);
+      }
+      return node;
+    }
+    return expand(S.target, S.rate, []);
+  }
+
+  root.BagePlan = { simplex, makeModel, solve, buildTree };
+})(typeof window !== 'undefined' ? window : globalThis);
+
+</script>
+<script>
+(function(){
+  const D = DATA, M = BagePlan.makeModel(D);
+  const $ = id => document.getElementById(id);
+  const nameOf = k => D.items[k][0];
+  const isFluid = k => !!D.items[k][2];
+  const store = {
+    get(k, d){ try { const v = localStorage.getItem('bageplan.' + k); return v == null ? d : JSON.parse(v); } catch(e){ return d; } },
+    set(k, v){ try { localStorage.setItem('bageplan.' + k, JSON.stringify(v)); } catch(e){} }
+  };
+  const disabled = new Set(store.get('disabled', []));
+  let objective = 'machines', target = null, S = null, cat = 'All';
+
+  function icon(k, size){
+    if (D.icons[k]) {
+      const im = document.createElement('img'); im.className = 'ic'; im.width = size; im.height = size; im.alt = '';
+      im.src = 'data:image/png;base64,' + D.icons[k]; return im;
+    }
+    const c = (D.fcolor && D.fcolor[k]) || '#7aa7d8';
+    const ns = 'http://www.w3.org/2000/svg';
+    const s = document.createElementNS(ns, 'svg'); s.setAttribute('viewBox', '0 0 16 16'); s.setAttribute('width', size); s.setAttribute('height', size); s.setAttribute('class', 'ic'); s.setAttribute('shape-rendering', 'crispEdges');
+    const px = [[7,1,2,1],[6,2,4,1],[5,3,6,2],[4,5,8,2],[3,7,10,4],[4,11,8,1],[5,12,6,1],[6,13,4,1]];
+    for (const [x,y,w,h] of px) { const r = document.createElementNS(ns,'rect'); r.setAttribute('x',x); r.setAttribute('y',y); r.setAttribute('width',w); r.setAttribute('height',h); r.setAttribute('fill',c); s.appendChild(r); }
+    const outline = [[6,1],[9,1],[5,2],[10,2],[4,3],[11,3],[3,5],[12,5],[2,7],[13,7],[2,10],[13,10],[3,11],[12,11],[4,12],[11,12],[5,13],[10,13],[6,14],[7,14],[8,14],[9,14]];
+    for (const [x,y] of outline) { const r = document.createElementNS(ns,'rect'); r.setAttribute('x',x); r.setAttribute('y',y); r.setAttribute('width',1); r.setAttribute('height',1); r.setAttribute('fill','rgba(0,0,0,.45)'); s.appendChild(r); }
+    const hl = document.createElementNS(ns,'rect'); hl.setAttribute('x',5); hl.setAttribute('y',8); hl.setAttribute('width',1); hl.setAttribute('height',2); hl.setAttribute('fill','rgba(255,255,255,.7)'); s.appendChild(hl);
+    return s;
+  }
+  const el = (tag, cls, txt) => { const e = document.createElement(tag); if (cls) e.className = cls; if (txt != null) e.textContent = txt; return e; };
+
+  // ---------- picker ----------
+  const CATS = ['All','Parts & products','Electronics','Metals & glass','Chemicals & plastics','Fluids','Nuclear','Construction','Farm & food','Wood & paper','Raw'];
+  function buildCats(){
+    const box = $('cats');
+    CATS.forEach(c => { const b = el('button','cat',c); b.type='button'; b.setAttribute('aria-pressed', c === cat); b.onclick = () => { cat = c; [...box.children].forEach(x => x.setAttribute('aria-pressed', x === b)); renderGrid(); }; box.appendChild(b); });
+  }
+  function renderGrid(){
+    const q = $('q').value.trim().toLowerCase();
+    const g = $('grid'); g.innerHTML = '';
+    const groups = cat === 'All' ? CATS.slice(1) : [cat];
+    let any = false;
+    for (const c of groups) {
+      const ks = Object.keys(D.items).filter(k => D.cat[k] === c && (!q || nameOf(k).toLowerCase().includes(q))).sort((a,b) => nameOf(a).localeCompare(nameOf(b)));
+      if (!ks.length) continue; any = true;
+      g.appendChild(el('div','gh',c));
+      const t = el('div','tiles');
+      for (const k of ks) {
+        const b = el('button','tile' + (k === target ? ' sel' : '')); b.type = 'button'; b.title = nameOf(k); b.dataset.k = k;
+        b.append(icon(k, 32), el('span', null, nameOf(k)));
+        b.onclick = () => setTarget(k, true);
+        t.appendChild(b);
+      }
+      g.appendChild(t);
+    }
+    if (!any) g.appendChild(el('p','small','No items match "' + $('q').value + '".'));
+  }
+
+  // ---------- helpers ----------
+  function fmt(v){
+    if (!isFinite(v)) return '–';
+    const a = Math.abs(v), d = a >= 100 ? 1 : a >= 1 ? 2 : 3;
+    return (+v.toFixed(d)).toLocaleString(undefined, {maximumFractionDigits: d});
+  }
+  const perSec = () => $('unit').value === 's';
+  const unitRate = v => perSec() ? v / 60 : v;
+  const fmtx = v => (+v.toFixed(4)).toLocaleString(undefined, {maximumFractionDigits: 4});
+  const rateX = (v, k) => fmtx(unitRate(v)) + (isFluid(k) ? ' u' : '') + (perSec() ? '/s' : '/min');
+  const rateLabel = (v, k) => fmt(unitRate(v)) + (isFluid(k) ? ' u' : '') + (perSec() ? '/s' : '/min');
+  const ceilN = x => Math.ceil(x - 1e-6);
+  function recipeText(r){
+    const f = a => a.map(([k,n]) => n + ' ' + nameOf(k)).join(' + ');
+    return (r.inp.length ? f(r.inp) : 'nothing') + ' → ' + f(r.out) + ' every ' + fmt(r.t) + ' s';
+  }
+  function settings(){
+    let rate = parseFloat($('rate').value); if (!(rate > 0)) rate = 0;
+    if (perSec()) rate *= 60;
+    return { rate, speed: 1 + (parseFloat($('speed').value) || 0) / 100, objective };
+  }
+  function machChip(r, n){
+    const b = D.buildings[r.m];
+    const s = el('span','mach'); s.title = b[0] + ': ' + recipeText(r);
+    const sw = el('i','sw'); sw.style.background = b[4];
+    s.title += ' · exact ' + fmt(n) + ' machines';
+    s.append(sw, el('span', null, b[0]), el('span','cnt','× ' + ceilN(n)), el('span','ex','(' + fmt(n) + ')'));
+    return s;
+  }
+
+  // ---------- alternates ----------
+  function buildAlts(){
+    const box = $('alts'); box.innerHTML = '';
+    const groups = {};
+    for (const r of M.recipes) {
+      const main = r.outs[0];
+      if ((M.byOut[main] || []).length > 1 || ['quarry_fluorite','quarry_borax','mine_uranium','pump_oil','quarry_limestone'].includes(r.id))
+        (groups[main] = groups[main] || []).push(r);
+    }
+    Object.keys(groups).sort((a,b) => nameOf(a).localeCompare(nameOf(b))).forEach(k => {
+      const g = el('div','grp'); g.append(icon(k,16), document.createTextNode(nameOf(k))); box.appendChild(g);
+      for (const r of groups[k]) {
+        const l = el('label'); const c = el('input'); c.type = 'checkbox'; c.checked = !disabled.has(r.id);
+        c.onchange = () => { c.checked ? disabled.delete(r.id) : disabled.add(r.id); store.set('disabled', [...disabled]); update(); };
+        l.append(c, el('span', null, D.buildings[r.m][0] + ': ' + recipeText(r))); box.appendChild(l);
+      }
+    });
+  }
+
+  // ---------- tree ----------
+  function iconBtn(k){
+    const b = el('span','ib'); b.title = 'Plan ' + nameOf(k); b.appendChild(icon(k, 28));
+    b.onclick = () => setTarget(k, true, true); return b;
+  }
+  function nameBtn(k){ const n = el('span','nm',nameOf(k)); n.onclick = () => setTarget(k, true, true); return n; }
+  function producerBits(rn, card){
+    if (rn.byproduct) { card.classList.add('by'); card.append(el('span','tag by','byproduct of ' + D.buildings[rn.r.m][0])); return; }
+    card.append(machChip(rn.r, rn.machines));
+    { const it = rn.r.outs.find(k => rn.r.net[k] > 0 && Math.abs(rn.machines * rn.r.net[k] * S.perMin(rn.r) - rn.rate) < 1e-6 * Math.max(1, rn.rate)) || null;
+      const perM = rn.rate / rn.machines, cap = ceilN(rn.machines) * perM;
+      card.append(el('span','cap','makes ' + fmtx(unitRate(cap)) + (perSec() ? '/s' : '/min'))); }
+    if (rn.r.raw) { card.classList.add('raw'); card.append(el('span','tag raw','extractor')); }
+    if (rn.also.length) card.append(el('span','also','+ ' + rn.also.map(([k,v]) => rateLabel(v,k) + ' ' + nameOf(k)).join(', ')));
+  }
+  function withKids(node, card, kids){
+    if (!kids.length) return;
+    const t = el('button','tog','▼'); t.type = 'button'; t.setAttribute('aria-label','Show or hide inputs');
+    t.onclick = e => { e.stopPropagation(); node.classList.toggle('closed'); };
+    card.append(t);
+    const k = el('div','kids'); kids.forEach(x => k.appendChild(x)); node.appendChild(k);
+  }
+  function renderNode(n){
+    const node = el('div','node');
+    const card = el('div','card');
+    card.append(iconBtn(n.item), nameBtn(n.item), el('span','rt','needs ' + rateX(n.rate, n.item)));
+    node.appendChild(card);
+    if (n.loop) { card.append(el('span','tag loop','↺ fed back from further up')); withKids(node, card, []); return node; }
+    if (n.missing) { card.append(el('span','err','can\'t be made with the recipes allowed')); withKids(node, card, []); return node; }
+    if (n.recipes.length === 1) {
+      const rn = n.recipes[0]; producerBits(rn, card);
+      withKids(node, card, rn.byproduct ? [] : rn.children.map(renderNode));
+      return node;
+    }
+    card.append(el('span','also','from ' + n.recipes.length + ' sources'));
+    const subs = n.recipes.map(rn => {
+      const sn = el('div','node'); const sc = el('div','card');
+      sc.append(el('span','pct', fmt(100 * rn.rate / n.rate) + '%'), el('span','rt','needs ' + rateX(rn.rate, n.item)));
+      producerBits(rn, sc); sn.appendChild(sc);
+      withKids(sn, sc, rn.byproduct ? [] : rn.children.map(renderNode));
+      return sn;
+    });
+    withKids(node, card, subs);
+    return node;
+  }
+
+  function table(head, rows, num){
+    const t = el('table'); const tr = el('tr');
+    head.forEach((h,i) => { const th = el('th', num.includes(i) ? 'n' : null, h); tr.appendChild(th); }); t.appendChild(tr);
+    rows.forEach(r => { const tr = el('tr'); r.forEach((c,i) => { const td = el('td', num.includes(i) ? 'n' : null); if (c instanceof Node) td.appendChild(c); else td.textContent = c; tr.appendChild(td); }); t.appendChild(tr); });
+    return t;
+  }
+  function itemCell(k){ const d = el('div','cell'); d.append(icon(k,32), document.createTextNode(nameOf(k))); return d; }
+
+  // ---------- main ----------
+  function update(){
+    const tree = $('tree'), msg = $('msg'), stats = $('stats');
+    [tree, msg, stats, $('mtable'), $('rtable'), $('stable')].forEach(x => x.innerHTML = '');
+    if (!target) return;
+    const st = settings();
+    if (!(st.rate > 0)) { msg.appendChild(el('p','err','Set a target rate above zero.')); return; }
+    S = BagePlan.solve(M, { target, rate: st.rate, speed: st.speed, objective: st.objective, disabled });
+    if (S.status !== 'optimal') { msg.appendChild(el('p','err', S.status === 'infeasible' ? 'Can\'t make ' + nameOf(target) + ' with the recipes you\'ve allowed. Tick more under "Recipes allowed".' : 'The solver couldn\'t finish (' + S.status + ').')); return; }
+    let exact = 0, build = 0, tiles = 0, cost = 0, ext = 0; const rows = [];
+    const used = S.used.slice().sort((a,b) => D.buildings[a.m][0].localeCompare(D.buildings[b.m][0]) || S.x[b.id] - S.x[a.id]);
+    for (const r of used) {
+      const x = S.x[r.id], n = ceilN(x), b = D.buildings[r.m];
+      exact += x; build += n; tiles += n * b[1] * b[2]; cost += n * b[3]; if (r.raw) ext += n;
+      const c = el('div','cell'); const sw = el('i','sw'); sw.style.background = b[4]; c.append(sw, document.createTextNode(b[0]));
+      const mk = el('div','cell'); mk.append(icon(r.outs[0],18), document.createTextNode(r.outs.map(nameOf).join(' + ')));
+      rows.push([c, mk, String(n), fmt(x)]);
+    }
+    [[build,'machines to build',1],[fmt(exact),'exact machines'],[ext,'extractors'],[tiles.toLocaleString(),'tiles of floor'],['$' + Math.round(cost).toLocaleString(),'building cost']]
+      .forEach(([v,l,h]) => { const d = el('div','stat' + (h ? ' hl' : '')); d.append(el('b',null,String(v)), el('span',null,l)); stats.appendChild(d); });
+    $('mtable').appendChild(table(['Machine','Makes','Build','Exact'], rows, [2,3]));
+    const raw = used.filter(r => r.raw).map(r => { const k = r.outs[0]; return [itemCell(k), D.buildings[r.m][0], rateLabel(r.net[k] * S.perMin(r) * S.x[r.id], k)]; });
+    $('rtable').appendChild(table(['Resource','From','Rate'], raw, [2]));
+    const sur = [];
+    for (const k in S.prod) { const extra = S.prod[k] - (S.cons[k] || 0); if (extra > 1e-6 * Math.max(1, S.prod[k])) sur.push([itemCell(k), rateLabel(extra, k)]); }
+    $('stable').appendChild(sur.length ? table(['Item','Spare'], sur, [1]) : el('p','small','Nothing left over.'));
+    tree.appendChild(renderNode(BagePlan.buildTree(M, S)));
+    tree.scrollLeft = Math.max(0, (tree.scrollWidth - tree.clientWidth) / 2);
+  }
+  function setHero(){
+    const bi = $('bigic'); bi.innerHTML = ''; bi.appendChild(icon(target, 64));
+    $('title').textContent = nameOf(target);
+    const ways = (M.byOut[target] || []).map(r => D.buildings[r.m][0]);
+    $('subtitle').textContent = D.cat[target] + (ways.length ? ' · made in ' + [...new Set(ways)].join(', ') : '');
+    document.querySelectorAll('.tile').forEach(t => t.classList.toggle('sel', t.dataset.k === target));
+  }
+  function oneMachineRate(k){
+    const S1 = BagePlan.solve(M, { target: k, rate: 60, speed: settings().speed, objective, disabled });
+    let r = null;
+    if (S1.status === 'optimal') r = S1.used.filter(x => x.net[k] > 0).sort((a,b) => S1.x[b.id] - S1.x[a.id])[0];
+    r = r || (M.byOut[k] || [])[0];
+    return r ? r.net[k] * S1.perMin(r) : 60;
+  }
+  function setTarget(k, resetRate, scroll){
+    target = k; store.set('target', k);
+    if (resetRate) $('rate').value = +unitRate(oneMachineRate(k)).toFixed(4);
+    setHero(); update();
+    if (scroll) { try { window.scrollTo({top: 0, behavior: 'smooth'}); } catch(e){} }
+  }
+
+  $('q').addEventListener('input', renderGrid);
+  $('q').addEventListener('keydown', e => { if (e.key === 'Enter') { const f = document.querySelector('#grid .tile'); if (f) f.click(); } });
+  ['rate','speed'].forEach(id => $(id).addEventListener('input', update));
+  $('unit').addEventListener('change', () => { const v = parseFloat($('rate').value) || 0; $('rate').value = +(perSec() ? v / 60 : v * 60).toFixed(4); update(); });
+  $('obj').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; objective = b.dataset.v; [...$('obj').children].forEach(x => x.setAttribute('aria-pressed', x === b)); update(); });
+  $('oneMachine').onclick = () => target && setTarget(target, true);
+  $('toggleAlts').onclick = () => { $('altsBox').hidden = !$('altsBox').hidden; };
+  $('expand').onclick = () => document.querySelectorAll('#tree .node.closed').forEach(n => n.classList.remove('closed'));
+  $('collapse').onclick = () => document.querySelectorAll('#tree .node').forEach(n => { if (n.querySelector(':scope>.kids')) n.classList.add('closed'); });
+
+  buildCats(); buildAlts(); renderGrid();
+  const start = store.get('target', 'industrial_robot');
+  setTarget(D.items[start] ? start : 'industrial_robot', true);
+})();
+</script>
+</body>
+</html>
+
+</body></html>
