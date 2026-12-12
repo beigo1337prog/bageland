@@ -1,0 +1,17 @@
+Copyright (c) 2026 beigo1337prog. All rights reserved.
+
+Bageland, including its source code, art, sounds, fonts, text, game design and compiled builds, is proprietary
+and is protected by copyright law.
+
+You may play the game at https://beigo1337prog.github.io/bageland/ for free, for your own personal use.
+
+Without prior written permission from the copyright holder you may not copy, reproduce, modify, distribute,
+publish, sell, sublicense, rehost, decompile, reverse engineer or create derivative works from any part of
+Bageland, in whole or in part, nor use any part of it to train or build other software or games.
+
+No license or right is granted by implication, by downloading or viewing the files, or otherwise.
+
+THE GAME IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND. IN NO EVENT SHALL THE COPYRIGHT HOLDER BE LIABLE FOR
+ANY CLAIM, DAMAGES OR OTHER LIABILITY ARISING FROM THE USE OF THE GAME.
+
+To ask for permission, open an issue at https://github.com/beigo1337prog/bageland.
